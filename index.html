@@ -9,21 +9,20 @@
       --bg: #faf9f7;
       --surface: #ffffff;
       --ink: #2a2e35;
-      --muted: #7a808a;
+      --muted: #6f7682;
       --border: #e5e3de;
       --accent: #3d4450;
       --font-main: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       --radius: 18px;
-      --input-size: 18px;
-      --line-height-px: 30px;
-      --grid-max-width: 1080px;
+      --input-size: 16px;
+      --grid-max-width: 1120px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 28px 24px 48px;
+      padding: 28px 24px 64px;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-main);
@@ -93,7 +92,7 @@
     }
 
     .slider-val {
-      min-width: 34px;
+      min-width: 36px;
       text-align: right;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -109,7 +108,7 @@
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
     }
 
     button.primary {
@@ -140,7 +139,7 @@
       }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .year-grid, body[data-layout="4x3"] .year-grid {
         grid-template-columns: 1fr;
       }
@@ -158,50 +157,340 @@
       transition: box-shadow 0.15s ease;
     }
 
+    .card.tbd-card {
+      aspect-ratio: auto;
+      margin-top: 22px;
+      --card-bg: #f6f6f4;
+      --card-header: #ecebe7;
+      --card-border: #dfddd7;
+      --card-focus: #9fa3ab;
+    }
+
     .card:focus-within {
       box-shadow: 0 0 0 2px var(--card-focus, #94a3b8);
     }
 
     .card-header {
       background: var(--card-header, #f1f1f1);
-      padding: 13px 18px;
+      padding: 11px 16px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       border-bottom: 1px solid var(--card-border, var(--border));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-shrink: 0;
     }
 
-    .editable-area {
-      flex: 1;
-      padding: 16px 18px;
-      outline: none;
-      font-size: var(--input-size);
-      font-weight: 500;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-y: auto;
+    .add-btn {
+      border: 1px solid var(--card-border, var(--border));
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+      text-transform: none;
     }
 
-    .editable-area:empty::before {
-      content: "Click to add plans...";
+    .add-btn:hover {
+      background: #ffffff;
+      opacity: 1;
+    }
+
+    .card-body {
+      flex: 1;
+      padding: 12px 14px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Structured Trip Bullets */
+    .trip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tbd-card .trip-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .trip-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 24px 7px 6px;
+      border-radius: 10px;
+      transition: background 0.12s ease;
+    }
+
+    .trip-item:hover,
+    .trip-item:focus-within {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .bullet-dot {
+      font-size: calc(var(--input-size) * 1.15);
+      line-height: 1.25;
+      color: var(--card-focus, #7a808a);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .trip-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trip-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trip-dest {
+      font-size: var(--input-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      outline: none;
+      min-width: 40px;
+      border-radius: 4px;
+    }
+
+    .trip-dest:empty::before {
+      content: "Destination";
       color: var(--muted);
       opacity: 0.55;
-      font-weight: 400;
+      font-weight: 500;
     }
 
-    /* Ruled Lines Option */
-    body[data-interior="ruled"] .editable-area {
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent calc(var(--line-height-px) - 1px),
-        var(--card-border, #e5e5e5) calc(var(--line-height-px) - 1px),
-        var(--card-border, #e5e5e5) var(--line-height-px)
-      );
-      line-height: var(--line-height-px);
-      padding-top: 10px;
+    .trip-people {
+      font-size: calc(var(--input-size) * 0.86);
+      font-weight: 500;
+      line-height: 1.35;
+      color: #4b525d;
+      outline: none;
+      border-radius: 4px;
+    }
+
+    .trip-people:empty::before {
+      content: "Who's going";
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    .trip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .trip-dates {
+      display: inline-block;
+      font-size: calc(var(--input-size) * 0.76);
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed var(--card-border, #d8d8d8);
+      border-radius: 6px;
+      padding: 2px 8px;
+      min-width: 86px;
+      outline: none;
+    }
+
+    .trip-dates:focus {
+      background: #ffffff;
+      border-style: solid;
+      border-color: var(--card-focus, #94a3b8);
+      color: var(--ink);
+    }
+
+    .trip-dates:not(:empty) {
+      border-style: solid;
+      color: var(--ink);
+    }
+
+    .trip-dates:empty::before {
+      content: "Dates TBD";
+      color: var(--muted);
+      opacity: 0.65;
+    }
+
+    /* Always-Visible Confirmed / Tentative Toggle Pill */
+    .status-btn {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.35;
+      flex-shrink: 0;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .status-btn:active {
+      transform: scale(0.96);
+    }
+
+    .trip-item[data-tentative="false"] .status-btn {
+      background: #e9f4ec;
+      color: #315e3e;
+      border: 1px solid #c3decb;
+    }
+
+    .trip-item[data-tentative="false"] .status-btn:hover {
+      background: #dceddf;
+      opacity: 1;
+    }
+
+    .trip-item[data-tentative="true"] .status-btn {
+      background: #fdf3e1;
+      color: #8a5e18;
+      border: 1px dashed #dfbe82;
+    }
+
+    .trip-item[data-tentative="true"] .status-btn:hover {
+      background: #fae8c8;
+      opacity: 1;
+    }
+
+    /* Remove Bullet Button */
+    .remove-btn {
+      position: absolute;
+      top: 5px;
+      right: 4px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 6px;
+      opacity: 0;
+    }
+
+    .trip-item:hover .remove-btn,
+    .trip-item:focus-within .remove-btn {
+      opacity: 0.7;
+    }
+
+    .remove-btn:hover {
+      opacity: 1 !important;
+      background: rgba(0, 0, 0, 0.06);
+      color: #b91c1c;
+    }
+
+    .empty-hint {
+      margin: auto 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      opacity: 0.7;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .empty-hint:hover {
+      opacity: 1;
+    }
+
+    /* Monthly Notes Section (Longer Rectangles) */
+    .section-divider {
+      margin: 42px 0 18px;
+      padding: 0 4px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-divider h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-divider span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .note-card {
+      background: var(--card-bg, #ffffff);
+      border: 1px solid var(--card-border, var(--border));
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 132px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .note-card:focus-within {
+      box-shadow: 0 0 0 2px var(--card-focus, #94a3b8);
+    }
+
+    .note-header {
+      background: var(--card-header, #f1f1f1);
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--card-border, var(--border));
+    }
+
+    .note-area {
+      flex: 1;
+      padding: 13px 16px;
+      outline: none;
+      font-size: calc(var(--input-size) * 0.92);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      min-height: 92px;
+    }
+
+    .note-area:empty::before {
+      content: "Add notes...";
+      color: var(--muted);
+      opacity: 0.5;
     }
 
     /* 12 Distinct Low-Saturation Light Pastels */
@@ -222,16 +511,17 @@
     @media print {
       @page { size: landscape; margin: 0.35in; }
       body { background: #ffffff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .toolbar-actions, .save-status { display: none !important; }
-      .toolbar { margin-bottom: 14px; }
+      .toolbar-actions, .save-status, .add-btn, .remove-btn, .empty-hint { display: none !important; }
+      .toolbar { margin-bottom: 12px; }
       .container { max-width: 100% !important; }
       .year-grid { gap: 10px; }
-      .card { break-inside: avoid; box-shadow: none; }
-      .editable-area:empty::before { content: ""; }
+      .card, .note-card { break-inside: avoid; box-shadow: none; }
+      .section-divider { page-break-before: always; margin-top: 0; }
+      .note-area:empty::before { content: ""; }
     }
   </style>
 </head>
-<body data-layout="3x4" data-interior="bullets">
+<body data-layout="3x4">
   <div class="container">
 
     <div class="toolbar">
@@ -242,21 +532,17 @@
       <div class="toolbar-actions">
         <label class="slider-pill" title="Adjust text size">
           <span>Text</span>
-          <input type="range" id="optTextSize" min="13" max="28" step="1" value="18" oninput="updateSettings()" />
-          <span class="slider-val" id="valTextSize">18px</span>
+          <input type="range" id="optTextSize" min="12" max="24" step="1" value="16" oninput="updateSettings()" />
+          <span class="slider-val" id="valTextSize">16px</span>
         </label>
-        <label class="slider-pill" title="Adjust square bubble size">
+        <label class="slider-pill" title="Adjust box size">
           <span>Boxes</span>
-          <input type="range" id="optBoxSize" min="680" max="1440" step="20" value="1080" oninput="updateSettings()" />
+          <input type="range" id="optBoxSize" min="720" max="1440" step="20" value="1120" oninput="updateSettings()" />
           <span class="slider-val" id="valBoxSize">100%</span>
         </label>
         <select id="optLayout" onchange="updateSettings()" title="Grid layout">
           <option value="3x4" selected>3×4 Grid</option>
           <option value="4x3">4×3 Grid</option>
-        </select>
-        <select id="optInterior" onchange="updateSettings()" title="Box interior">
-          <option value="bullets" selected>Clean</option>
-          <option value="ruled">Ruled Lines</option>
         </select>
         <button class="primary" onclick="downloadHTML()">Download HTML</button>
         <button onclick="window.print()">Print / PDF</button>
@@ -264,123 +550,303 @@
       </div>
     </div>
 
-    <div class="year-grid" id="yearGrid">
-      <div class="card m-0">
-        <div class="card-header">January</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-0">• Deja - Weitchpec</div>
-      </div>
-      <div class="card m-1">
-        <div class="card-header">February</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-1">• Zak - Amsterdam</div>
-      </div>
-      <div class="card m-2">
-        <div class="card-header">March</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-2">• Zak - Mexico City
-• Zak &amp; Deja - Pismo Beach</div>
-      </div>
-      <div class="card m-3">
-        <div class="card-header">April</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-3">• Zak &amp; Deja - Palm Springs</div>
-      </div>
-      <div class="card m-4">
-        <div class="card-header">May</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-4">• Deja &amp; Glenn - Hawaii</div>
-      </div>
-      <div class="card m-5">
-        <div class="card-header">June</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-5"></div>
-      </div>
-      <div class="card m-6">
-        <div class="card-header">July</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-6">• Zak &amp; Deja - Amsterdam</div>
-      </div>
-      <div class="card m-7">
-        <div class="card-header">August</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-7">• Deja - Sweden</div>
-      </div>
-      <div class="card m-8">
-        <div class="card-header">September</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-8"></div>
-      </div>
-      <div class="card m-9">
-        <div class="card-header">October</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-9">• Zak &amp; Deja - Carmel</div>
-      </div>
-      <div class="card m-10">
-        <div class="card-header">November</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-10">• Zak - Amsterdam</div>
-      </div>
-      <div class="card m-11">
-        <div class="card-header">December</div>
-        <div class="editable-area" contenteditable="true" data-key="grid-11">• Zak &amp; Deja - Nevada City</div>
-      </div>
+    <!-- 12 Square Month Cards -->
+    <div class="year-grid" id="yearGrid"></div>
+
+    <!-- Unscheduled / Month TBD Card -->
+    <div id="tbdContainer"></div>
+
+    <!-- 12 Rectangular Monthly Notes Boxes -->
+    <div class="section-divider">
+      <h2>2027 Monthly Notes</h2>
+      <span>Flights, ideas, lodging, or reminders</span>
     </div>
+    <div class="notes-grid" id="notesGrid"></div>
 
   </div>
 
+  <!-- Embedded Default / Saved State -->
+  <script id="embeddedState" type="application/json">
+{
+  "settings": {
+    "layout": "3x4",
+    "textSize": 16,
+    "boxSize": 1120
+  },
+  "months": [
+    [
+      { "dest": "Weitchpec", "people": "Deja", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Amsterdam", "people": "Zak", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Mexico City", "people": "Zak & Deja (tentative)", "dates": "", "tentative": false },
+      { "dest": "Pismo Beach", "people": "Zak & Deja", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Palm Springs", "people": "Zak & Deja", "dates": "", "tentative": false },
+      { "dest": "Muir Woods (Day Trip)", "people": "Zak & Deja", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Hawaii", "people": "Deja & Glenn", "dates": "", "tentative": false },
+      { "dest": "Nevada City", "people": "Zak & Deja", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Weitchpec", "people": "Zak & Deja, Miles (tentative)", "dates": "", "tentative": false },
+      { "dest": "Las Vegas", "people": "Zak", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Amsterdam", "people": "Zak & Deja", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Sweden", "people": "Deja", "dates": "", "tentative": false },
+      { "dest": "Oaxaca", "people": "Zak", "dates": "", "tentative": false }
+    ],
+    [],
+    [
+      { "dest": "Carmel", "people": "Zak & Deja", "dates": "", "tentative": false }
+    ],
+    [
+      { "dest": "Amsterdam", "people": "Zak", "dates": "", "tentative": false },
+      { "dest": "El Salvador", "people": "Zak", "dates": "", "tentative": true }
+    ],
+    [
+      { "dest": "Nevada City (Grams' Birthday)", "people": "Zak & Deja", "dates": "Dec 2", "tentative": false },
+      { "dest": "Las Vegas", "people": "Zak", "dates": "", "tentative": false }
+    ]
+  ],
+  "tbd": [
+    { "dest": "Visit Bob – Clairmont, CA", "people": "", "dates": "", "tentative": true }
+  ],
+  "notes": ["", "", "", "", "", "", "", "", "", "", "", ""]
+}
+  </script>
+
   <script>
-    const STORAGE_KEY = "planner_2027_squares_v4";
+    const MONTHS = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const STORAGE_KEY = "planner_2027_structured_v7";
+
+    function getEmbeddedState() {
+      return JSON.parse(document.getElementById("embeddedState").textContent);
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function statusLabel(isTentative) {
+      return isTentative ? "? Tentative" : "✓ Confirmed";
+    }
+
+    function createTripElement(trip) {
+      const isTentative = !!trip.tentative;
+      const li = document.createElement("li");
+      li.className = "trip-item";
+      li.dataset.tentative = isTentative ? "true" : "false";
+      li.innerHTML = `
+        <span class="bullet-dot" aria-hidden="true">•</span>
+        <div class="trip-content">
+          <div class="trip-top">
+            <div class="trip-dest" contenteditable="true" data-field="dest">${escapeHtml(trip.dest)}</div>
+          </div>
+          <div class="trip-people" contenteditable="true" data-field="people">${escapeHtml(trip.people)}</div>
+          <div class="trip-meta">
+            <div class="trip-dates" contenteditable="true" data-field="dates">${escapeHtml(trip.dates)}</div>
+            <button type="button" class="status-btn" onclick="toggleTentative(this)" title="Click to switch between Confirmed and Tentative">${statusLabel(isTentative)}</button>
+          </div>
+        </div>
+        <button type="button" class="remove-btn" onclick="removeTrip(this)" title="Remove bullet">×</button>
+      `;
+      return li;
+    }
+
+    function renderAll(state) {
+      const yearGrid = document.getElementById("yearGrid");
+      const tbdContainer = document.getElementById("tbdContainer");
+      const notesGrid = document.getElementById("notesGrid");
+      yearGrid.innerHTML = "";
+      tbdContainer.innerHTML = "";
+      notesGrid.innerHTML = "";
+
+      MONTHS.forEach((monthName, idx) => {
+        const card = document.createElement("div");
+        card.className = `card m-${idx}`;
+        card.dataset.month = idx;
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.innerHTML = `
+          <span>${monthName}</span>
+          <button type="button" class="add-btn" onclick="addTrip(${idx})">+ Add</button>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const ul = document.createElement("ul");
+        ul.className = "trip-list";
+
+        const trips = (state.months && state.months[idx]) ? state.months[idx] : [];
+        trips.forEach(t => ul.appendChild(createTripElement(t)));
+
+        body.appendChild(ul);
+
+        const emptyHint = document.createElement("div");
+        emptyHint.className = "empty-hint";
+        emptyHint.textContent = "+ Add a trip";
+        emptyHint.style.display = trips.length ? "none" : "block";
+        emptyHint.onclick = () => addTrip(idx);
+        body.appendChild(emptyHint);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        yearGrid.appendChild(card);
+
+        const noteCard = document.createElement("div");
+        noteCard.className = `note-card m-${idx}`;
+        noteCard.innerHTML = `
+          <div class="note-header">${monthName} Notes</div>
+          <div class="note-area" contenteditable="true" data-note-month="${idx}">${escapeHtml((state.notes && state.notes[idx]) || "")}</div>
+        `;
+        notesGrid.appendChild(noteCard);
+      });
+
+      const tbdCard = document.createElement("div");
+      tbdCard.className = "card tbd-card";
+      tbdCard.dataset.month = "tbd";
+      tbdCard.innerHTML = `
+        <div class="card-header">
+          <span>Unscheduled / Month TBD</span>
+          <button type="button" class="add-btn" onclick="addTrip('tbd')">+ Add</button>
+        </div>
+      `;
+      const tbdBody = document.createElement("div");
+      tbdBody.className = "card-body";
+      const tbdUl = document.createElement("ul");
+      tbdUl.className = "trip-list";
+      const tbdTrips = state.tbd || [];
+      tbdTrips.forEach(t => tbdUl.appendChild(createTripElement(t)));
+      tbdBody.appendChild(tbdUl);
+
+      const tbdHint = document.createElement("div");
+      tbdHint.className = "empty-hint";
+      tbdHint.textContent = "+ Add an unscheduled trip";
+      tbdHint.style.display = tbdTrips.length ? "none" : "block";
+      tbdHint.onclick = () => addTrip("tbd");
+      tbdBody.appendChild(tbdHint);
+
+      tbdCard.appendChild(tbdBody);
+      tbdContainer.appendChild(tbdCard);
+
+      if (state.settings) {
+        if (state.settings.layout) document.getElementById("optLayout").value = state.settings.layout;
+        if (state.settings.textSize) document.getElementById("optTextSize").value = state.settings.textSize;
+        if (state.settings.boxSize) document.getElementById("optBoxSize").value = state.settings.boxSize;
+      }
+      updateSettings(false);
+    }
+
+    function addTrip(monthKey) {
+      const card = document.querySelector(`.card[data-month="${monthKey}"]`);
+      const ul = card.querySelector(".trip-list");
+      const hint = card.querySelector(".empty-hint");
+      const li = createTripElement({ dest: "", people: "", dates: "", tentative: true });
+      ul.appendChild(li);
+      hint.style.display = "none";
+      li.querySelector(".trip-dest").focus();
+      saveData();
+    }
+
+    function removeTrip(btn) {
+      const li = btn.closest(".trip-item");
+      const card = btn.closest(".card");
+      li.remove();
+      const remaining = card.querySelectorAll(".trip-item").length;
+      card.querySelector(".empty-hint").style.display = remaining ? "none" : "block";
+      saveData();
+    }
+
+    function toggleTentative(btn) {
+      const li = btn.closest(".trip-item");
+      const nextTentative = li.dataset.tentative !== "true";
+      li.dataset.tentative = nextTentative ? "true" : "false";
+      btn.textContent = statusLabel(nextTentative);
+      saveData();
+    }
+
+    function collectCardTrips(card) {
+      if (!card) return [];
+      return Array.from(card.querySelectorAll(".trip-item")).map(li => ({
+        dest: li.querySelector('[data-field="dest"]').innerText.trim(),
+        people: li.querySelector('[data-field="people"]').innerText.trim(),
+        dates: li.querySelector('[data-field="dates"]').innerText.trim(),
+        tentative: li.dataset.tentative === "true"
+      }));
+    }
+
+    function collectState() {
+      const months = MONTHS.map((_, idx) => collectCardTrips(document.querySelector(`.card[data-month="${idx}"]`)));
+      const tbd = collectCardTrips(document.querySelector(`.card[data-month="tbd"]`));
+      const notes = MONTHS.map((_, idx) => {
+        const el = document.querySelector(`[data-note-month="${idx}"]`);
+        return el ? el.innerText : "";
+      });
+
+      return {
+        settings: {
+          layout: document.getElementById("optLayout").value,
+          textSize: parseInt(document.getElementById("optTextSize").value, 10) || 16,
+          boxSize: parseInt(document.getElementById("optBoxSize").value, 10) || 1120
+        },
+        months,
+        tbd,
+        notes
+      };
+    }
 
     function updateSettings(save = true) {
       const layout = document.getElementById("optLayout").value;
-      const interior = document.getElementById("optInterior").value;
-      const textSize = parseInt(document.getElementById("optTextSize").value, 10) || 18;
-      const boxSize = parseInt(document.getElementById("optBoxSize").value, 10) || 1080;
+      const textSize = parseInt(document.getElementById("optTextSize").value, 10) || 16;
+      const boxSize = parseInt(document.getElementById("optBoxSize").value, 10) || 1120;
 
       document.body.dataset.layout = layout;
-      document.body.dataset.interior = interior;
-
-      const root = document.documentElement;
-      root.style.setProperty("--input-size", textSize + "px");
-      root.style.setProperty("--line-height-px", Math.round(textSize * 1.65) + "px");
-      root.style.setProperty("--grid-max-width", boxSize + "px");
+      document.documentElement.style.setProperty("--input-size", textSize + "px");
+      document.documentElement.style.setProperty("--grid-max-width", boxSize + "px");
 
       document.getElementById("valTextSize").textContent = textSize + "px";
-      document.getElementById("valBoxSize").textContent = Math.round((boxSize / 1080) * 100) + "%";
+      document.getElementById("valBoxSize").textContent = Math.round((boxSize / 1120) * 100) + "%";
 
       if (save) saveData();
     }
 
     function saveData() {
-      const data = {
-        settings: {
-          layout: document.getElementById("optLayout").value,
-          interior: document.getElementById("optInterior").value,
-          textSize: document.getElementById("optTextSize").value,
-          boxSize: document.getElementById("optBoxSize").value
-        },
-        fields: {}
-      };
-      document.querySelectorAll("[data-key]").forEach(el => {
-        data.fields[el.dataset.key] = el.innerText;
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const state = collectState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       document.getElementById("saveStatus").textContent =
         "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
     function loadData() {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      try {
-        const data = JSON.parse(raw);
-        if (data.settings) {
-          if (data.settings.layout) document.getElementById("optLayout").value = data.settings.layout;
-          if (data.settings.interior) document.getElementById("optInterior").value = data.settings.interior;
-          if (data.settings.textSize) document.getElementById("optTextSize").value = data.settings.textSize;
-          if (data.settings.boxSize) document.getElementById("optBoxSize").value = data.settings.boxSize;
-        }
-        if (data.fields) {
-          document.querySelectorAll("[data-key]").forEach(el => {
-            if (data.fields[el.dataset.key] !== undefined) {
-              el.innerText = data.fields[el.dataset.key];
-            }
-          });
-        }
-      } catch (e) {}
+      if (raw) {
+        try {
+          renderAll(JSON.parse(raw));
+          return;
+        } catch (e) {}
+      }
+      renderAll(getEmbeddedState());
     }
 
     function downloadHTML() {
+      const state = collectState();
+      document.getElementById("embeddedState").textContent = "\n" + JSON.stringify(state, null, 2) + "\n";
       document.querySelectorAll("select").forEach(sel => {
         Array.from(sel.options).forEach(opt => {
           if (opt.value === sel.value) opt.setAttribute("selected", "selected");
@@ -401,14 +867,30 @@
     function resetPlanner() {
       if (!confirm("Reset to the saved defaults in this HTML file?")) return;
       localStorage.removeItem(STORAGE_KEY);
-      location.reload();
+      renderAll(getEmbeddedState());
+      document.getElementById("saveStatus").textContent = "Reset";
     }
 
-    loadData();
-    updateSettings(false);
-    document.addEventListener("input", e => {
-      if (e.target.matches("[data-key]")) saveData();
+    document.addEventListener("paste", e => {
+      if (e.target.isContentEditable) {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+        document.execCommand("insertText", false, text);
+      }
     });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.matches(".trip-dest, .trip-people, .trip-dates")) {
+        e.preventDefault();
+        e.target.blur();
+      }
+    });
+
+    document.addEventListener("input", e => {
+      if (e.target.isContentEditable) saveData();
+    });
+
+    loadData();
   </script>
 </body>
 </html>
