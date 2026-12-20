@@ -3,57 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Travel &amp; Event Planner</title>
+  <title>2027 Year Planner · Zak &amp; Deja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8f7f4;
+      --bg: #f5f4f0;
+      --bg-subtle: #eeece6;
       --surface: #ffffff;
-      --ink: #1f242d;
-      --ink-soft: #4c5360;
-      --muted: #767e8c;
-      --border: #e4e2dc;
-      --border-strong: #d2cfc7;
-      --accent: #2c3440;
-      --accent-hover: #1e242d;
-      --font-main: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --radius: 20px;
-      --input-size: 15px;
-      --grid-max-width: 1160px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+      --ink: #181c24;
+      --ink-soft: #4a5262;
+      --muted: #788090;
+      --border: #e3e0d8;
+      --border-strong: #cfc9bd;
+      --accent: #1f2937;
+      --accent-hover: #111827;
+      --emerald-bg: #e6f4ea;
+      --emerald-ink: #1e5b34;
+      --emerald-border: #bddfc7;
+      --amber-bg: #fef4e0;
+      --amber-ink: #8a560f;
+      --amber-border: #ebd096;
+      --danger-bg: #fef2f2;
+      --danger-ink: #b91c1c;
+      --danger-border: #f5c2c2;
+      --font-main: "Plus Jakarta Sans", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --input-size: 14.5px;
+      --grid-max-width: 1240px;
+      --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-sm: 0 2px 6px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.03);
+      --shadow-md: 0 10px 28px rgba(16, 24, 40, 0.08);
+      --shadow-lg: 0 24px 60px rgba(16, 24, 40, 0.2);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      padding: 0 20px 72px;
+      padding: 0 22px 84px;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-main);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .container {
       max-width: var(--grid-max-width);
       margin: 0 auto;
-      transition: max-width 0.15s ease;
+      transition: max-width 0.16s ease;
     }
 
-    /* Sticky Top Header */
+    /* ================= STICKY HEADER ================= */
     .top-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(248, 247, 244, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      margin: 0 -20px 24px;
-      padding: 16px 20px 14px;
-      border-bottom: 1px solid rgba(228, 226, 220, 0.85);
+      z-index: 50;
+      background: rgba(245, 244, 240, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin: 0 -22px 22px;
+      padding: 14px 22px 12px;
+      border-bottom: 1px solid rgba(227, 224, 216, 0.9);
     }
 
     .header-inner {
@@ -61,8 +77,8 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: max-width 0.15s ease;
+      gap: 11px;
+      transition: max-width 0.16s ease;
     }
 
     .header-row {
@@ -73,33 +89,69 @@
       gap: 12px;
     }
 
-    .brand {
+    .brand-cluster {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand h1 {
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-title h1 {
       margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
 
-    .save-badge {
+    .version-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: rgba(0, 0, 0, 0.045);
-      padding: 4px 10px;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
       border-radius: 999px;
-      transition: background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      transition: all 0.14s ease;
     }
 
-    .status-dot {
+    .version-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: #fdfdfc;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.04);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sync-pill:hover {
+      border-color: var(--border-strong);
+    }
+
+    .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -107,75 +159,81 @@
       flex-shrink: 0;
     }
 
-    .save-badge.live {
-      background: #e8f4eb;
-      color: #2c5e3a;
+    .sync-pill.live {
+      background: var(--emerald-bg);
+      color: var(--emerald-ink);
+    }
+    .sync-pill.live .sync-dot {
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
     }
 
-    .save-badge.live .status-dot {
-      background: #2f9e44;
+    .sync-pill.saving {
+      background: #e8f0fe;
+      color: #1d4ed8;
+    }
+    .sync-pill.saving .sync-dot {
+      background: #3b82f6;
+      animation: pulse 1s infinite;
     }
 
-    .save-badge.saving {
-      background: #eef3fa;
-      color: #365785;
+    .sync-pill.error {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+    }
+    .sync-pill.error .sync-dot {
+      background: #ef4444;
     }
 
-    .save-badge.saving .status-dot {
-      background: #4c82c3;
-    }
-
-    .save-badge.error {
-      background: #fef2f2;
-      color: #b42318;
-    }
-
-    .save-badge.error .status-dot {
-      background: #dc2626;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
 
     .header-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    /* Buttons */
-    button, select {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    /* Buttons & Inputs */
+    button, select, input { font-family: inherit; }
+    button, select { cursor: pointer; }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.83rem;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
       transition: all 0.14s ease;
+      white-space: nowrap;
     }
 
     .btn:hover {
       border-color: var(--border-strong);
-      background: #fdfdfc;
+      background: #fcfcfb;
     }
 
     .btn.primary {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(31, 41, 55, 0.18);
     }
 
     .btn.primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+      transform: translateY(-0.5px);
     }
 
     .btn.ghost {
@@ -183,6 +241,7 @@
       border-color: transparent;
       box-shadow: none;
       color: var(--ink-soft);
+      padding: 7px 9px;
     }
 
     .btn.ghost:hover {
@@ -191,12 +250,38 @@
     }
 
     .btn.active-toggle {
-      background: #eceae4;
+      background: #e7e4dc;
       border-color: var(--border-strong);
+      color: var(--ink);
     }
 
-    /* Filter & Stats Bar */
-    .filter-bar {
+    /* Identity Selector */
+    .identity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px 3px 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .identity-chip select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      outline: none;
+      padding-right: 2px;
+    }
+
+    /* Controls / Filter Bar */
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -204,20 +289,98 @@
       gap: 10px;
     }
 
-    .filter-group {
+    .controls-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .search-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 195px;
+      padding: 6px 28px 6px 30px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      outline: none;
+      transition: all 0.16s ease;
+    }
+
+    .search-box input:focus {
+      width: 245px;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.08);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 4px;
+      display: none;
+    }
+
+    .search-clear.visible { display: inline-block; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
     }
 
     .chip {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-soft);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       transition: all 0.14s ease;
     }
@@ -234,23 +397,30 @@
     }
 
     .chip .count {
-      opacity: 0.72;
-      margin-left: 4px;
+      opacity: 0.7;
+      margin-left: 3px;
       font-variant-numeric: tabular-nums;
     }
 
-    .nav-links {
+    .divider-v {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    .controls-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .nav-link {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink-soft);
       text-decoration: none;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
       transition: background 0.14s ease, color 0.14s ease;
     }
@@ -265,29 +435,35 @@
       display: none;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      justify-content: space-between;
+      gap: 12px 18px;
+      padding: 11px 15px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: var(--shadow-sm);
     }
 
-    .display-drawer.open {
+    .display-drawer.open { display: flex; }
+
+    .drawer-group {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
     }
 
     .control-item {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink-soft);
     }
 
     .control-item input[type="range"] {
-      width: 88px;
+      width: 82px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -296,104 +472,216 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
     .control-val {
-      min-width: 38px;
+      min-width: 34px;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Square Month Grid */
+    /* ================= SNAPSHOT DASHBOARD STRIP ================= */
+    .snapshot-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .snapshot-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #2f9e44;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ================= YEAR GRID VIEW ================= */
     .year-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     body[data-layout="4x3"] .year-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 15px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .year-grid, body[data-layout="4x3"] .year-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 600px) {
       .year-grid, body[data-layout="4x3"] .year-grid {
         grid-template-columns: 1fr;
       }
-      .card { aspect-ratio: auto !important; min-height: 220px; }
+      .card { aspect-ratio: auto !important; min-height: 210px; }
     }
 
     .card {
       aspect-ratio: 1 / 1;
       background: var(--card-bg, #ffffff);
       border: 1px solid var(--card-border, var(--border));
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.16s ease, transform 0.16s ease;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
     .card:hover {
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 22px rgba(16, 24, 40, 0.06);
+    }
+
+    .card.drag-over {
+      box-shadow: 0 0 0 3px var(--card-focus, var(--accent)), 0 12px 28px rgba(16, 24, 40, 0.12);
+      border-color: var(--card-focus, var(--accent));
+      transform: scale(1.01);
     }
 
     .card.tbd-card {
       aspect-ratio: auto;
-      margin-top: 24px;
-      --card-bg: #f6f6f4;
-      --card-header: #ecebe7;
-      --card-border: #dfddd7;
-      --card-focus: #9fa3ab;
+      margin-top: 22px;
+      --card-bg: #f6f6f3;
+      --card-header: #ebeae4;
+      --card-border: #dcdad1;
+      --card-focus: #8f95a0;
     }
 
     .card-header {
       background: var(--card-header, #f1f1f1);
-      padding: 12px 16px;
+      padding: 11px 14px 11px 16px;
       border-bottom: 1px solid var(--card-border, var(--border));
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .month-title {
+    .month-title-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.94rem;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .quarter-tag {
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 2px 5px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .month-name {
+      font-weight: 800;
+      font-size: 0.9rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
     .month-count {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--ink-soft);
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       padding: 1px 7px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .note-jump-btn {
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      padding: 3px 6px;
+      border-radius: 999px;
+      transition: all 0.14s ease;
+    }
+
+    .note-jump-btn:hover {
+      background: #ffffff;
+      border-color: var(--card-border);
+      color: var(--ink);
+    }
+
     .add-btn {
       border: 1px solid var(--card-border, var(--border));
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
       color: var(--ink);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -405,28 +693,58 @@
       border-color: var(--card-focus, var(--border-strong));
     }
 
+    /* Holiday Bar inside Month Card */
+    .holiday-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 7px 12px 0;
+    }
+
+    .holiday-pill {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--card-border, var(--border));
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .holiday-pill strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
     .card-body {
       flex: 1;
-      padding: 12px;
+      padding: 11px 12px 12px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
-    /* Trip Cards inside Month Square */
+    /* Subtle Scrollbar inside cards */
+    .card-body::-webkit-scrollbar { width: 5px; }
+    .card-body::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.12); border-radius: 999px; }
+
+    /* Trip Cards */
     .trip-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .tbd-card .trip-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 10px;
     }
 
@@ -435,33 +753,49 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      padding: 10px 12px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      border-radius: 12px;
+      padding: 9px 11px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(24, 28, 36, 0.06);
+      border-radius: var(--radius-md);
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+      transition: all 0.14s ease;
     }
 
     .trip-item:hover {
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       border-color: var(--card-focus, var(--border-strong));
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 12px rgba(16, 24, 40, 0.06);
       transform: translateY(-1px);
     }
 
-    .bullet-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-top: calc(var(--input-size) * 0.44);
-      background: var(--card-focus, #7a808a);
+    .trip-item.dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+
+    .trip-item.has-conflict {
+      border-color: #f59e0b;
+      background: #fffdf7;
+    }
+
+    .trip-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 3px;
       flex-shrink: 0;
+    }
+
+    .bullet-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--card-focus, #7a808a);
     }
 
     .trip-item[data-tentative="true"] .bullet-dot {
       background: transparent;
-      border: 2px solid #c7933b;
+      border: 2px solid #d97706;
     }
 
     .trip-content {
@@ -469,37 +803,60 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
+    }
+
+    .trip-top-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .trip-dest {
       font-size: var(--input-size);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.28;
       color: var(--ink);
       word-break: break-word;
     }
 
+    .cat-emoji {
+      font-size: 0.9em;
+      margin-right: 3px;
+    }
+
     .trip-people {
-      font-size: calc(var(--input-size) * 0.85);
+      font-size: calc(var(--input-size) * 0.84);
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.32;
       color: var(--ink-soft);
+    }
+
+    .trip-note-preview {
+      font-size: calc(var(--input-size) * 0.76);
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .trip-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 5px;
+      margin-top: 5px;
     }
 
     .date-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: calc(var(--input-size) * 0.76);
+      font-size: calc(var(--input-size) * 0.74);
       font-weight: 600;
       line-height: 1.3;
       padding: 2px 8px;
@@ -516,8 +873,13 @@
       font-weight: 500;
     }
 
+    .date-pill .nights-tag {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     .status-pill {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -528,37 +890,55 @@
       transition: transform 0.1s ease, background 0.14s ease;
     }
 
-    .status-pill:active {
-      transform: scale(0.95);
-    }
+    .status-pill:active { transform: scale(0.95); }
 
     .trip-item[data-tentative="false"] .status-pill {
-      background: #e8f4eb;
-      color: #2c5e3a;
-      border-color: #c2dec9;
+      background: var(--emerald-bg);
+      color: var(--emerald-ink);
+      border-color: var(--emerald-border);
     }
-
-    .trip-item[data-tentative="false"] .status-pill:hover {
-      background: #d9edd9;
-    }
+    .trip-item[data-tentative="false"] .status-pill:hover { background: #d4ecd9; }
 
     .trip-item[data-tentative="true"] .status-pill {
-      background: #fdf3e0;
-      color: #8a5c14;
-      border: 1px dashed #e0be80;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px dashed var(--amber-border);
+    }
+    .trip-item[data-tentative="true"] .status-pill:hover { background: #fce8c3; }
+
+    .readiness-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: auto;
     }
 
-    .trip-item[data-tentative="true"] .status-pill:hover {
-      background: #fae7c5;
+    .ready-icon {
+      font-size: 0.72rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #eef6f0;
+      border: 1px solid #cce6d3;
+      line-height: 1.35;
+    }
+
+    .conflict-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 1px 6px;
+      border-radius: 6px;
     }
 
     .empty-hint {
       margin: auto 0;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 500;
       color: var(--muted);
-      opacity: 0.75;
+      opacity: 0.78;
       padding: 18px 10px;
       border: 1.5px dashed var(--card-border, var(--border));
       border-radius: 12px;
@@ -568,11 +948,124 @@
 
     .empty-hint:hover {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.6);
       border-color: var(--card-focus, var(--border-strong));
     }
 
-    /* Monthly Notes Section */
+    /* ================= TIMELINE / AGENDA VIEW ================= */
+    .timeline-view {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    body[data-view="timeline"] .year-grid { display: none; }
+    body[data-view="timeline"] .timeline-view { display: flex; }
+
+    .quarter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quarter-header {
+      background: #faf9f6;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quarter-header h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .quarter-header span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      border-bottom: 1px solid #f0eee9;
+    }
+
+    .timeline-row:last-child { border-bottom: none; }
+
+    @media (max-width: 640px) {
+      .timeline-row { grid-template-columns: 1fr; }
+    }
+
+    .timeline-month-col {
+      background: var(--card-header, #f7f6f2);
+      padding: 14px 16px;
+      border-right: 1px solid var(--card-border, var(--border));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timeline-month-col strong {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-trips-col {
+      padding: 12px 16px;
+      background: var(--card-bg, #ffffff);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-trip-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(24, 28, 36, 0.07);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .timeline-trip-card:hover {
+      background: #ffffff;
+      border-color: var(--card-focus, var(--border-strong));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-trip-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timeline-empty {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      padding: 4px 2px;
+    }
+
+    /* ================= MONTHLY NOTES SECTION ================= */
     .section-divider {
       margin: 48px 0 18px;
       padding: 0 4px 10px;
@@ -581,25 +1074,25 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      scroll-margin-top: 120px;
+      scroll-margin-top: 130px;
     }
 
     .section-divider h2 {
       margin: 0;
-      font-size: 1.28rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .section-divider span {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .notes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 15px;
     }
 
     @media (max-width: 760px) {
@@ -613,9 +1106,10 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-height: 136px;
-      box-shadow: var(--shadow-sm);
+      min-height: 132px;
+      box-shadow: var(--shadow-xs);
       transition: box-shadow 0.15s ease;
+      scroll-margin-top: 140px;
     }
 
     .note-card:focus-within {
@@ -625,9 +1119,9 @@
     .note-header {
       background: var(--card-header, #f1f1f1);
       padding: 9px 16px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       border-bottom: 1px solid var(--card-border, var(--border));
     }
@@ -639,46 +1133,78 @@
       font-size: calc(var(--input-size) * 0.94);
       line-height: 1.55;
       white-space: pre-wrap;
-      min-height: 94px;
+      min-height: 92px;
     }
 
     .note-area:empty::before {
-      content: "Add notes, flights, lodging, or reminders...";
+      content: "Flights, hotels, dining ideas, or reminders...";
       color: var(--muted);
-      opacity: 0.5;
+      opacity: 0.55;
     }
 
-    /* Sleek Modal for Adding / Editing Events */
+    /* ================= FOOTER WITH VERSIONING & LAST UPDATED ================= */
+    .app-footer {
+      margin-top: 52px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-link {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .footer-link:hover { color: var(--ink); }
+
+    /* ================= MODALS & DRAWERS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.36);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: var(--surface);
-      border-radius: 20px;
+      border-radius: 22px;
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
-      overflow: hidden;
       animation: modalIn 0.16s ease-out;
     }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -688,12 +1214,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
     }
 
     .modal-header h3 {
       margin: 0;
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .modal-close {
@@ -702,7 +1233,7 @@
       font-size: 1.4rem;
       line-height: 1;
       color: var(--muted);
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 8px;
     }
 
@@ -715,7 +1246,7 @@
       padding: 18px 22px 20px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
 
     .field {
@@ -725,62 +1256,75 @@
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--ink-soft);
     }
 
     .field input[type="text"],
     .field input[type="date"],
-    .field select {
+    .field select,
+    .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       background: #fcfcfb;
       color: var(--ink);
-      font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      transition: all 0.14s ease;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 66px;
+      line-height: 1.45;
     }
 
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       background: #ffffff;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(44, 52, 64, 0.1);
+      box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.1);
     }
 
-    .date-row {
+    .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    .quick-people {
+    .quick-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 2px;
     }
 
     .quick-chip {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-soft);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 600;
+      transition: all 0.12s ease;
     }
 
     .quick-chip:hover {
       border-color: var(--border-strong);
       color: var(--ink);
-      background: #efede8;
+      background: #e9e6de;
+    }
+
+    .quick-chip.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     .segmented {
@@ -798,22 +1342,51 @@
       background: transparent;
       padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--muted);
       transition: all 0.14s ease;
     }
 
     .seg-btn.active-confirmed {
-      background: #e8f4eb;
-      color: #2c5e3a;
-      box-shadow: var(--shadow-sm);
+      background: var(--emerald-bg);
+      color: var(--emerald-ink);
+      box-shadow: var(--shadow-xs);
     }
 
     .seg-btn.active-tentative {
-      background: #fdf3e0;
-      color: #8a5c14;
-      box-shadow: var(--shadow-sm);
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .checklist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .check-pill input { margin: 0; accent-color: #2f9e44; }
+    .check-pill.checked {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-ink);
     }
 
     .date-helper {
@@ -824,43 +1397,38 @@
       color: var(--muted);
     }
 
-    .clear-dates-link {
+    .text-link-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--ink-soft);
       font-size: 0.76rem;
       font-weight: 600;
       padding: 0;
       text-decoration: underline;
     }
-
-    .clear-dates-link:hover {
-      color: var(--ink);
-    }
+    .text-link-btn:hover { color: var(--ink); }
 
     .modal-footer {
       padding: 14px 22px 18px;
       border-top: 1px solid var(--border);
       background: #faf9f6;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
 
     .btn-danger {
-      border: 1px solid #f0d0d0;
-      background: #fff5f5;
-      color: #b42318;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-ink);
       padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.83rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-
-    .btn-danger:hover {
-      background: #fee4e2;
-    }
+    .btn-danger:hover { background: #fee2e2; }
 
     .modal-footer-right {
       display: flex;
@@ -868,26 +1436,111 @@
       margin-left: auto;
     }
 
-    /* 12 Distinct Low-Saturation Light Pastels */
-    .m-0  { --card-bg: #f4f8fc; --card-header: #e6f0f9; --card-border: #d5e4f2; --card-focus: #8eb0d0; } /* Jan - Mist Blue */
-    .m-1  { --card-bg: #fcf5f7; --card-header: #f6e7ec; --card-border: #ebd6dd; --card-focus: #cc9eae; } /* Feb - Soft Blush */
-    .m-2  { --card-bg: #f4f9f5; --card-header: #e6f2e8; --card-border: #d4e6d7; --card-focus: #93ba9a; } /* Mar - Soft Sage */
-    .m-3  { --card-bg: #fdfbf2; --card-header: #f7f2dc; --card-border: #ebe3c4; --card-focus: #c9ba82; } /* Apr - Pale Butter */
-    .m-4  { --card-bg: #f8f5fc; --card-header: #ede7f7; --card-border: #dfd6ee; --card-focus: #ac99ca; } /* May - Soft Lavender */
-    .m-5  { --card-bg: #fdf6f2; --card-header: #f8eae2; --card-border: #edd9cd; --card-focus: #cca68f; } /* Jun - Light Peach */
-    .m-6  { --card-bg: #f3faf9; --card-header: #e3f3f1; --card-border: #cfe7e4; --card-focus: #8dbcb6; } /* Jul - Pale Seafoam */
-    .m-7  { --card-bg: #fbf8f3; --card-header: #f4ece1; --card-border: #e7dbc9; --card-focus: #c2ac8d; } /* Aug - Warm Sand */
-    .m-8  { --card-bg: #f5f6fc; --card-header: #e8eaf7; --card-border: #d8dcef; --card-focus: #9aa3cc; } /* Sep - Soft Periwinkle */
-    .m-9  { --card-bg: #fbf5f3; --card-header: #f3e6e2; --card-border: #e6d4ce; --card-focus: #c49e92; } /* Oct - Dusty Clay */
-    .m-10 { --card-bg: #f5f8f7; --card-header: #e7efed; --card-border: #d6e2df; --card-focus: #94b0a9; } /* Nov - Eucalyptus */
-    .m-11 { --card-bg: #faf5f9; --card-header: #f1e6ef; --card-border: #e4d4e1; --card-focus: #bc9ab5; } /* Dec - Soft Lilac */
+    /* Activity Log & Build Info Modal */
+    .activity-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-item {
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .activity-msg {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .activity-time {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .build-box {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .build-box strong { color: var(--ink); }
+
+    /* Toast Notification (Undo) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 120;
+      background: #181c24;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-undo {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .toast-undo:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* 12 Distinct Low-Saturation Editorial Pastels */
+    .m-0  { --card-bg: #f3f7fc; --card-header: #e4eef9; --card-border: #d2e2f2; --card-focus: #7da5ce; } /* Jan - Mist Blue */
+    .m-1  { --card-bg: #fcf4f7; --card-header: #f6e5ec; --card-border: #ebd3dd; --card-focus: #c893a6; } /* Feb - Soft Blush */
+    .m-2  { --card-bg: #f3f9f4; --card-header: #e4f1e6; --card-border: #d1e5d4; --card-focus: #86b38e; } /* Mar - Soft Sage */
+    .m-3  { --card-bg: #fdfbf1; --card-header: #f7f1d9; --card-border: #ebe1be; --card-focus: #c6b575; } /* Apr - Pale Butter */
+    .m-4  { --card-bg: #f8f4fc; --card-header: #ece5f7; --card-border: #ddd3ee; --card-focus: #a48ec9; } /* May - Soft Lavender */
+    .m-5  { --card-bg: #fdf6f1; --card-header: #f8e8df; --card-border: #edd6c9; --card-focus: #ca9e84; } /* Jun - Light Peach */
+    .m-6  { --card-bg: #f2faf9; --card-header: #e1f2f0; --card-border: #cce6e2; --card-focus: #80b6af; } /* Jul - Pale Seafoam */
+    .m-7  { --card-bg: #fbf8f2; --card-header: #f4ebde; --card-border: #e6d9c5; --card-focus: #bfa684; } /* Aug - Warm Sand */
+    .m-8  { --card-bg: #f4f6fc; --card-header: #e6e9f7; --card-border: #d5daee; --card-focus: #8f9ac9; } /* Sep - Soft Periwinkle */
+    .m-9  { --card-bg: #fbf4f2; --card-header: #f3e4e0; --card-border: #e6d1cb; --card-focus: #c29588; } /* Oct - Dusty Clay */
+    .m-10 { --card-bg: #f4f8f7; --card-header: #e5eeec; --card-border: #d3e1dd; --card-focus: #88a8a0; } /* Nov - Eucalyptus */
+    .m-11 { --card-bg: #faf4f9; --card-header: #f1e4ee; --card-border: #e3d1e0; --card-focus: #b791b0; } /* Dec - Soft Lilac */
 
     /* Print Styling */
     @media print {
       @page { size: landscape; margin: 0.35in; }
       body { background: #ffffff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .top-header { position: static; background: #ffffff; border: none; padding: 0 0 10px; margin: 0; }
-      .header-actions, .filter-bar, .display-drawer, .add-btn, .empty-hint, .save-badge, .modal-backdrop { display: none !important; }
+      .header-actions, .controls-row, .display-drawer, .snapshot-strip, .add-btn, .note-jump-btn, .empty-hint, .modal-backdrop, .toast, .app-footer { display: none !important; }
       .container, .header-inner { max-width: 100% !important; }
       .year-grid { gap: 10px; }
       .card, .note-card { break-inside: avoid; box-shadow: none; }
@@ -896,81 +1549,173 @@
     }
   </style>
 </head>
-<body data-layout="3x4">
+<body data-layout="3x4" data-view="grid">
 
   <!-- Sticky Top Header -->
   <header class="top-header">
     <div class="header-inner">
       <div class="header-row">
-        <div class="brand">
-          <h1>2027 Planner</h1>
-          <span class="save-badge" id="saveStatus">
-            <span class="status-dot"></span>
-            <span id="saveStatusText">Connecting...</span>
-          </span>
+        <div class="brand-cluster">
+          <div class="brand-title">
+            <h1>2027 Planner</h1>
+            <button type="button" class="version-pill" id="versionBadge" onclick="openActivityModal()" title="View build info & recent changes">v2.0</button>
+          </div>
+          <button type="button" class="sync-pill" id="syncBadge" onclick="openActivityModal()" title="Click to view recent updates & change log">
+            <span class="sync-dot"></span>
+            <span id="syncStatusText">Connecting...</span>
+          </button>
         </div>
+
         <div class="header-actions">
+          <label class="identity-chip" title="Tags your name in the Last Updated log">
+            <span>👤</span>
+            <select id="editorSelect" onchange="updateEditorIdentity()">
+              <option value="Zak">Zak</option>
+              <option value="Deja">Deja</option>
+              <option value="Guest">Guest</option>
+            </select>
+          </label>
           <button type="button" class="btn primary" onclick="openModal('new', 0)">+ New Trip</button>
+          <button type="button" class="btn" id="holidayToggleBtn" onclick="toggleHolidays()" title="Show 2027 US Federal Holidays for long weekend planning">🗓 Holidays</button>
           <button type="button" class="btn" id="displayToggleBtn" onclick="toggleDisplayDrawer()">Display</button>
-          <button type="button" class="btn" onclick="downloadHTML()">Backup HTML</button>
+          <button type="button" class="btn ghost" onclick="openActivityModal()" title="Recent Changes">History</button>
           <button type="button" class="btn ghost" onclick="window.print()">Print</button>
-          <button type="button" class="btn ghost" onclick="resetPlanner()">Reset</button>
         </div>
       </div>
 
-      <!-- Filter & Navigation Row -->
-      <div class="filter-bar">
-        <div class="filter-group" id="statusFilters">
-          <button type="button" class="chip active" data-filter-status="all" onclick="setStatusFilter('all')">All <span class="count" id="cntAll">0</span></button>
-          <button type="button" class="chip" data-filter-status="confirmed" onclick="setStatusFilter('confirmed')">✓ Confirmed <span class="count" id="cntConfirmed">0</span></button>
-          <button type="button" class="chip" data-filter-status="tentative" onclick="setStatusFilter('tentative')">? Tentative <span class="count" id="cntTentative">0</span></button>
+      <!-- Controls, Search & Filters Row -->
+      <div class="controls-row">
+        <div class="controls-left">
+          <div class="view-switcher" role="tablist" aria-label="Planner View">
+            <button type="button" class="view-btn active" data-view-btn="grid" onclick="setView('grid')">Year Grid</button>
+            <button type="button" class="view-btn" data-view-btn="timeline" onclick="setView('timeline')">Timeline</button>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search trips, people..." oninput="handleSearch()" />
+            <button type="button" class="search-clear" id="searchClearBtn" onclick="clearSearch()" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="filter-pills">
+            <button type="button" class="chip active" data-filter-status="all" onclick="setStatusFilter('all')">All <span class="count" id="cntAll">0</span></button>
+            <button type="button" class="chip" data-filter-status="confirmed" onclick="setStatusFilter('confirmed')">✓ Confirmed <span class="count" id="cntConfirmed">0</span></button>
+            <button type="button" class="chip" data-filter-status="tentative" onclick="setStatusFilter('tentative')">? Tentative <span class="count" id="cntTentative">0</span></button>
+            <span class="divider-v"></span>
+            <button type="button" class="chip active" data-filter-person="all" onclick="setPersonFilter('all')">Everyone</button>
+            <button type="button" class="chip" data-filter-person="together" onclick="setPersonFilter('together')">Zak &amp; Deja</button>
+            <button type="button" class="chip" data-filter-person="zak" onclick="setPersonFilter('zak')">Zak</button>
+            <button type="button" class="chip" data-filter-person="deja" onclick="setPersonFilter('deja')">Deja</button>
+          </div>
         </div>
-        <div class="nav-links">
+
+        <div class="controls-right">
           <a href="#tbdSection" class="nav-link">TBD</a>
-          <a href="#notesSection" class="nav-link">Monthly Notes ↓</a>
+          <a href="#notesSection" class="nav-link">Notes ↓</a>
         </div>
       </div>
 
-      <!-- Collapsible Display Settings (Per-Device) -->
+      <!-- Collapsible Display Settings Drawer (Per-Device) -->
       <div class="display-drawer" id="displayDrawer">
-        <label class="control-item">
-          <span>Text</span>
-          <input type="range" id="optTextSize" min="12" max="22" step="1" value="15" oninput="updateSettings()" />
-          <span class="control-val" id="valTextSize">15px</span>
-        </label>
-        <label class="control-item">
-          <span>Boxes</span>
-          <input type="range" id="optBoxSize" min="760" max="1440" step="20" value="1160" oninput="updateSettings()" />
-          <span class="control-val" id="valBoxSize">100%</span>
-        </label>
-        <label class="control-item">
-          <span>Grid</span>
-          <select id="optLayout" onchange="updateSettings()">
-            <option value="3x4" selected>3×4 Grid</option>
-            <option value="4x3">4×3 Grid</option>
-          </select>
-        </label>
+        <div class="drawer-group">
+          <label class="control-item">
+            <span>Text</span>
+            <input type="range" id="optTextSize" min="12" max="20" step="0.5" value="14.5" oninput="updateSettings()" />
+            <span class="control-val" id="valTextSize">14.5px</span>
+          </label>
+          <label class="control-item">
+            <span>Width</span>
+            <input type="range" id="optBoxSize" min="820" max="1500" step="20" value="1240" oninput="updateSettings()" />
+            <span class="control-val" id="valBoxSize">100%</span>
+          </label>
+          <label class="control-item">
+            <span>Grid</span>
+            <select id="optLayout" onchange="updateSettings()">
+              <option value="3x4" selected>3×4 Grid</option>
+              <option value="4x3">4×3 Grid</option>
+            </select>
+          </label>
+        </div>
+        <div class="drawer-group">
+          <button type="button" class="btn" onclick="downloadHTML()">Export Backup</button>
+          <button type="button" class="btn ghost" onclick="resetPlanner()">Reset to Defaults</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 12 Square Month Cards -->
-    <div class="year-grid" id="yearGrid"></div>
+    <!-- Executive Year Snapshot Strip -->
+    <section class="snapshot-strip" aria-label="2027 Summary">
+      <div class="stat-card">
+        <span class="stat-label">Trips Planned</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-sub" id="statBreakdown">0 confirmed · 0 tentative</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="statProgress" style="width: 0%"></div></div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Dated Travel</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="statNights">0</span>
+          <span class="stat-sub" id="statDatedCount">nights across 0 dated trips</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Open Months</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="statOpenCount">0</span>
+          <span class="stat-sub" id="statOpenNames">All months active</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Last Updated</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="statUpdatedRel" style="font-size: 1.08rem;">—</span>
+        </div>
+        <span class="stat-sub" id="statUpdatedDetail">Waiting for sync...</span>
+      </div>
+    </section>
+
+    <!-- 12 Square Month Cards (Year Grid View) -->
+    <section class="year-grid" id="yearGrid" aria-label="2027 Monthly Calendar"></section>
+
+    <!-- Chronological Timeline View -->
+    <section class="timeline-view" id="timelineView" aria-label="2027 Chronological Timeline"></section>
 
     <!-- Unscheduled / Month TBD Card -->
-    <div id="tbdSection"></div>
+    <section id="tbdSection" aria-label="Unscheduled Trips"></section>
 
     <!-- 12 Rectangular Monthly Notes Boxes -->
     <div class="section-divider" id="notesSection">
       <h2>2027 Monthly Notes</h2>
-      <span>Auto-syncs live as you type</span>
+      <span>Auto-syncs live to the cloud as you type</span>
     </div>
-    <div class="notes-grid" id="notesGrid"></div>
+    <section class="notes-grid" id="notesGrid" aria-label="Monthly Notes"></section>
+
+    <!-- Footer with Version & Last Updated -->
+    <footer class="app-footer">
+      <div class="footer-meta">
+        <strong id="footerVersion">2027 Planner v2.0</strong>
+        <span>·</span>
+        <span id="footerBuild">Build 2026.12.19.1</span>
+        <span>·</span>
+        <span id="footerUpdated">Last updated: —</span>
+      </div>
+      <div class="footer-meta">
+        <span>Drag trips between months to reschedule</span>
+        <span>·</span>
+        <button type="button" class="footer-link" onclick="openActivityModal()">Change Log &amp; Build Info</button>
+      </div>
+    </footer>
   </main>
 
   <!-- Add / Edit Trip Modal -->
-  <div class="modal-backdrop" id="tripModalBackdrop" onclick="handleBackdropClick(event)">
+  <div class="modal-backdrop" id="tripModalBackdrop" onclick="handleBackdropClick(event, 'tripModalBackdrop')">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <h3 id="modalTitle">Edit Trip</h3>
@@ -980,40 +1725,54 @@
         <div class="modal-body">
           <div class="field">
             <label for="fDest">Destination / Event</label>
-            <input type="text" id="fDest" placeholder="e.g., Amsterdam, Palm Springs" required />
+            <input type="text" id="fDest" placeholder="e.g., Amsterdam, Palm Springs, Grams' Birthday" required />
           </div>
 
           <div class="field">
             <label for="fPeople">Who's Going</label>
             <input type="text" id="fPeople" placeholder="e.g., Zak & Deja" />
-            <div class="quick-people">
+            <div class="quick-chips">
               <button type="button" class="quick-chip" onclick="setQuickPeople('Zak & Deja')">Zak &amp; Deja</button>
               <button type="button" class="quick-chip" onclick="setQuickPeople('Zak')">Zak</button>
               <button type="button" class="quick-chip" onclick="setQuickPeople('Deja')">Deja</button>
+              <button type="button" class="quick-chip" onclick="setQuickPeople('Zak & Deja + Friends')">+ Friends</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="fMonth">Month</label>
+              <select id="fMonth">
+                <option value="0">January 2027</option>
+                <option value="1">February 2027</option>
+                <option value="2">March 2027</option>
+                <option value="3">April 2027</option>
+                <option value="4">May 2027</option>
+                <option value="5">June 2027</option>
+                <option value="6">July 2027</option>
+                <option value="7">August 2027</option>
+                <option value="8">September 2027</option>
+                <option value="9">October 2027</option>
+                <option value="10">November 2027</option>
+                <option value="11">December 2027</option>
+                <option value="tbd">Unscheduled / Month TBD</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fCategory">Category</label>
+              <select id="fCategory">
+                <option value="">None</option>
+                <option value="vacation">✈️ Vacation / Getaway</option>
+                <option value="work">💼 Work Travel</option>
+                <option value="family">🎉 Family / Event</option>
+                <option value="weekend">🌲 Day Trip / Weekend</option>
+              </select>
             </div>
           </div>
 
           <div class="field">
-            <label for="fMonth">Month</label>
-            <select id="fMonth">
-              <option value="0">January 2027</option>
-              <option value="1">February 2027</option>
-              <option value="2">March 2027</option>
-              <option value="3">April 2027</option>
-              <option value="4">May 2027</option>
-              <option value="5">June 2027</option>
-              <option value="6">July 2027</option>
-              <option value="7">August 2027</option>
-              <option value="8">September 2027</option>
-              <option value="9">October 2027</option>
-              <option value="10">November 2027</option>
-              <option value="11">December 2027</option>
-              <option value="tbd">Unscheduled / Month TBD</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <div class="date-row">
+            <div class="two-col">
               <div class="field">
                 <label for="fStart">Start Date</label>
                 <input type="date" id="fStart" min="2027-01-01" max="2027-12-31" onchange="syncDateBounds()" />
@@ -1025,7 +1784,10 @@
             </div>
             <div class="date-helper">
               <span id="datePreview">Leave blank if dates are TBD</span>
-              <button type="button" class="clear-dates-link" onclick="clearModalDates()">Clear dates</button>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <button type="button" class="text-link-btn" id="icsExportBtn" style="display:none;" onclick="exportTripICS()">+ Calendar (.ics)</button>
+                <button type="button" class="text-link-btn" onclick="clearModalDates()">Clear dates</button>
+              </div>
             </div>
           </div>
 
@@ -1036,17 +1798,74 @@
               <button type="button" class="seg-btn" id="segTentative" onclick="setModalStatus(true)">? Tentative</button>
             </div>
           </div>
+
+          <div class="field">
+            <label>Booking Readiness</label>
+            <div class="checklist-row">
+              <label class="check-pill" id="pillFlights">
+                <input type="checkbox" id="fFlights" onchange="syncCheckPills()" />
+                <span>✈️ Flights Booked</span>
+              </label>
+              <label class="check-pill" id="pillLodging">
+                <input type="checkbox" id="fLodging" onchange="syncCheckPills()" />
+                <span>🏨 Lodging Booked</span>
+              </label>
+              <label class="check-pill" id="pillCar">
+                <input type="checkbox" id="fCar" onchange="syncCheckPills()" />
+                <span>🚗 Transit / Car</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fNotes">Trip Notes (Optional)</label>
+            <textarea id="fNotes" placeholder="Hotel ideas, flight numbers, pet sitter reminders..."></textarea>
+          </div>
         </div>
 
         <div class="modal-footer">
           <button type="button" class="btn-danger" id="deleteTripBtn" onclick="deleteModalTrip()">Delete</button>
           <div class="modal-footer-right">
             <button type="button" class="btn" onclick="closeModal()">Cancel</button>
-            <button type="submit" class="btn primary">Save</button>
+            <button type="submit" class="btn primary">Save Trip</button>
           </div>
         </div>
       </form>
     </div>
+  </div>
+
+  <!-- Build Info & Activity History Modal -->
+  <div class="modal-backdrop" id="activityModalBackdrop" onclick="handleBackdropClick(event, 'activityModalBackdrop')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+      <div class="modal-header">
+        <h3 id="activityModalTitle">Build Info &amp; Recent Changes</h3>
+        <button type="button" class="modal-close" onclick="closeActivityModal()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="build-box">
+          <div><strong>Version:</strong> <span id="infoVersion"></span></div>
+          <div><strong>Build ID:</strong> <span id="infoBuild"></span></div>
+          <div><strong>Last Cloud Save:</strong> <span id="infoLastUpdated"></span></div>
+          <div><strong>Database:</strong> Firebase Firestore (Live Sync)</div>
+        </div>
+
+        <div class="field">
+          <label>Recent Updates (Last 15)</label>
+          <ul class="activity-list" id="activityList"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button type="button" class="btn primary" onclick="closeActivityModal()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg">Trip updated</span>
+    <button type="button" class="toast-undo" id="toastUndoBtn" onclick="triggerUndo()">Undo</button>
   </div>
 
   <!-- Embedded Default / Fallback State -->
@@ -1097,7 +1916,11 @@
     ]
   ],
   "tbd": [],
-  "notes": ["", "", "", "", "", "", "", "", "", "", "", ""]
+  "notes": ["", "", "", "", "", "", "", "", "", "", "", ""],
+  "updatedAt": null,
+  "lastUpdatedBy": "",
+  "lastAction": "",
+  "activityLog": []
 }
   </script>
 
@@ -1105,6 +1928,11 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
+    /* ================= VERSION & BUILD CONFIG ================= */
+    const APP_VERSION = "v2.0";
+    const APP_BUILD = "2026.12.19.1";
+
+    /* ================= FIREBASE CONFIG ================= */
     const firebaseConfig = {
       apiKey: "AIzaSyDE18dnIAf-c2WCBDCRGaEXPf1d0BRAUk4",
       authDomain: "planner-d3d74.firebaseapp.com",
@@ -1119,32 +1947,164 @@
     const db = getFirestore(app);
     const plannerDocRef = doc(db, "planners", "2027");
 
+    /* ================= CONSTANTS ================= */
     const MONTHS = [
       "January", "February", "March", "April", "May", "June",
       "July", "August", "September", "October", "November", "December"
     ];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const CACHE_KEY = "planner_2027_cloud_cache_v1";
-    const SETTINGS_KEY = "planner_2027_display_settings_v1";
+    const QUARTERS = [
+      { label: "Q1 · Winter / Early Spring", months: [0, 1, 2] },
+      { label: "Q2 · Spring / Early Summer", months: [3, 4, 5] },
+      { label: "Q3 · Summer / Early Fall",   months: [6, 7, 8] },
+      { label: "Q4 · Fall / Holidays",       months: [9, 10, 11] }
+    ];
+    const CATEGORY_ICONS = {
+      vacation: "✈️",
+      work: "💼",
+      family: "🎉",
+      weekend: "🌲"
+    };
+    // 2027 US Federal Holidays (OPM observed dates)
+    const HOLIDAYS_2027 = {
+      0:  [{ day: "Jan 1 (Fri)", name: "New Year's Day" }, { day: "Jan 18 (Mon)", name: "MLK Day" }],
+      1:  [{ day: "Feb 15 (Mon)", name: "Presidents' Day" }],
+      4:  [{ day: "May 31 (Mon)", name: "Memorial Day" }],
+      5:  [{ day: "Jun 18 (Fri)", name: "Juneteenth (Obs.)" }],
+      6:  [{ day: "Jul 5 (Mon)", name: "Independence Day (Obs.)" }],
+      8:  [{ day: "Sep 6 (Mon)", name: "Labor Day" }],
+      9:  [{ day: "Oct 11 (Mon)", name: "Indigenous Peoples' Day" }],
+      10: [{ day: "Nov 11 (Thu)", name: "Veterans Day" }, { day: "Nov 25 (Thu)", name: "Thanksgiving" }],
+      11: [{ day: "Dec 24 (Fri)", name: "Christmas (Obs.)" }]
+    };
 
+    const CACHE_KEY = "planner_2027_cloud_cache_v2";
+    const SETTINGS_KEY = "planner_2027_display_settings_v2";
+    const EDITOR_KEY = "planner_2027_editor_name_v1";
+
+    /* ================= STATE ================= */
     let appState = null;
     let displaySettings = loadDisplaySettings();
+    let editorName = localStorage.getItem(EDITOR_KEY) || "Zak";
     let statusFilter = "all";
+    let personFilter = "all";
+    let searchQuery = "";
     let modalContext = { mode: "new", monthKey: "0", index: -1, tentative: false };
+    let dragPayload = null;
     let noteSaveTimer = null;
+    let undoSnapshot = null;
+    let toastTimer = null;
 
-    function setSyncBadge(mode, text) {
-      const badge = document.getElementById("saveStatus");
-      const label = document.getElementById("saveStatusText");
-      badge.className = "save-badge" + (mode ? " " + mode : "");
-      label.textContent = text;
-    }
+    /* ================= INIT VERSION UI ================= */
+    document.getElementById("versionBadge").textContent = `${APP_VERSION}`;
+    document.getElementById("versionBadge").title = `${APP_VERSION} · Build ${APP_BUILD} (click for change log)`;
+    document.getElementById("footerVersion").textContent = `2027 Planner ${APP_VERSION}`;
+    document.getElementById("footerBuild").textContent = `Build ${APP_BUILD}`;
+    document.getElementById("infoVersion").textContent = APP_VERSION;
+    document.getElementById("infoBuild").textContent = APP_BUILD;
+    document.getElementById("editorSelect").value = editorName;
 
+    /* ================= HELPERS ================= */
     function getEmbeddedState() {
       return JSON.parse(document.getElementById("embeddedState").textContent);
     }
 
-    // Firestore does not allow nested arrays, so we store months as a map {"0": [...], ...}
+    function cloneState(s) {
+      return JSON.parse(JSON.stringify(s));
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function parseIsoDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+      const [y, m, d] = iso.split("-").map(Number);
+      return { y, m, d, utc: Date.UTC(y, m - 1, d) };
+    }
+
+    function calcNights(startIso, endIso) {
+      const s = parseIsoDate(startIso);
+      const e = parseIsoDate(endIso);
+      if (s && e && e.utc > s.utc) {
+        return Math.round((e.utc - s.utc) / 86400000);
+      }
+      return 0;
+    }
+
+    function formatDateRange(startIso, endIso) {
+      const s = parseIsoDate(startIso);
+      const e = parseIsoDate(endIso);
+      if (!s && !e) return "";
+      if (s && (!e || startIso === endIso)) {
+        return `${SHORT_MONTHS[s.m - 1]} ${s.d}`;
+      }
+      if (!s && e) {
+        return `Until ${SHORT_MONTHS[e.m - 1]} ${e.d}`;
+      }
+      if (s.m === e.m) {
+        return `${SHORT_MONTHS[s.m - 1]} ${s.d}–${e.d}`;
+      }
+      return `${SHORT_MONTHS[s.m - 1]} ${s.d} – ${SHORT_MONTHS[e.m - 1]} ${e.d}`;
+    }
+
+    function formatAbsoluteTime(ts) {
+      if (!ts) return "Not yet synced";
+      const d = new Date(ts);
+      return d.toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return "—";
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 45) return "Just now";
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      const diffDay = Math.floor(diffHr / 24);
+      if (diffDay < 7) return `${diffDay}d ago`;
+      return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    function updateLastUpdatedUI() {
+      const ts = appState && appState.updatedAt;
+      const by = (appState && appState.lastUpdatedBy) || "";
+      const action = (appState && appState.lastAction) || "";
+      const abs = formatAbsoluteTime(ts);
+      const rel = formatRelativeTime(ts);
+
+      document.getElementById("statUpdatedRel").textContent = ts ? rel : "—";
+      document.getElementById("statUpdatedDetail").textContent = ts
+        ? `${abs}${by ? ` · ${by}` : ""}`
+        : "No edits saved yet";
+
+      document.getElementById("footerUpdated").textContent = ts
+        ? `Last updated: ${abs}${by ? ` by ${by}` : ""}${action ? ` (${action})` : ""}`
+        : "Last updated: —";
+
+      document.getElementById("infoLastUpdated").textContent = ts
+        ? `${abs} (${rel})${by ? ` by ${by}` : ""}`
+        : "Not yet saved to cloud";
+    }
+
+    function setSyncBadge(mode, text) {
+      const badge = document.getElementById("syncBadge");
+      const label = document.getElementById("syncStatusText");
+      badge.className = "sync-pill" + (mode ? " " + mode : "");
+      label.textContent = text;
+    }
+
+    /* ================= FIRESTORE SERIALIZATION ================= */
     function toFirestorePayload(state) {
       const monthsMap = {};
       for (let i = 0; i < 12; i++) {
@@ -1154,7 +2114,10 @@
         months: monthsMap,
         tbd: state.tbd || [],
         notes: state.notes || Array(12).fill(""),
-        updatedAt: Date.now()
+        updatedAt: state.updatedAt || Date.now(),
+        lastUpdatedBy: state.lastUpdatedBy || editorName,
+        lastAction: state.lastAction || "Updated planner",
+        activityLog: (state.activityLog || []).slice(0, 15)
       };
     }
 
@@ -1170,69 +2133,112 @@
       return {
         months: monthsArr,
         tbd: Array.isArray(data.tbd) ? data.tbd : [],
-        notes: notesArr
+        notes: notesArr,
+        updatedAt: data.updatedAt || null,
+        lastUpdatedBy: data.lastUpdatedBy || "",
+        lastAction: data.lastAction || "",
+        activityLog: Array.isArray(data.activityLog) ? data.activityLog : []
       };
     }
 
+    /* ================= PER-DEVICE SETTINGS ================= */
     function loadDisplaySettings() {
       try {
         const raw = localStorage.getItem(SETTINGS_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { layout: "3x4", textSize: 15, boxSize: 1160 };
+      return { layout: "3x4", textSize: 14.5, boxSize: 1240, view: "grid", showHolidays: false };
+    }
+
+    function saveDisplaySettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(displaySettings));
     }
 
     function applySettingsToUI() {
       const s = displaySettings;
       document.getElementById("optLayout").value = s.layout || "3x4";
-      document.getElementById("optTextSize").value = s.textSize || 15;
-      document.getElementById("optBoxSize").value = s.boxSize || 1160;
+      document.getElementById("optTextSize").value = s.textSize || 14.5;
+      document.getElementById("optBoxSize").value = s.boxSize || 1240;
 
       document.body.dataset.layout = s.layout || "3x4";
-      document.documentElement.style.setProperty("--input-size", (s.textSize || 15) + "px");
-      document.documentElement.style.setProperty("--grid-max-width", (s.boxSize || 1160) + "px");
+      document.body.dataset.view = s.view || "grid";
+      document.documentElement.style.setProperty("--input-size", (s.textSize || 14.5) + "px");
+      document.documentElement.style.setProperty("--grid-max-width", (s.boxSize || 1240) + "px");
 
-      document.getElementById("valTextSize").textContent = (s.textSize || 15) + "px";
-      document.getElementById("valBoxSize").textContent = Math.round(((s.boxSize || 1160) / 1160) * 100) + "%";
+      document.getElementById("valTextSize").textContent = (s.textSize || 14.5) + "px";
+      document.getElementById("valBoxSize").textContent = Math.round(((s.boxSize || 1240) / 1240) * 100) + "%";
+
+      document.querySelectorAll("[data-view-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.viewBtn === (s.view || "grid"));
+      });
+      document.getElementById("holidayToggleBtn").classList.toggle("active-toggle", !!s.showHolidays);
     }
 
     function updateSettings() {
-      displaySettings = {
-        layout: document.getElementById("optLayout").value,
-        textSize: parseInt(document.getElementById("optTextSize").value, 10) || 15,
-        boxSize: parseInt(document.getElementById("optBoxSize").value, 10) || 1160
-      };
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(displaySettings));
+      displaySettings.layout = document.getElementById("optLayout").value;
+      displaySettings.textSize = parseFloat(document.getElementById("optTextSize").value) || 14.5;
+      displaySettings.boxSize = parseInt(document.getElementById("optBoxSize").value, 10) || 1240;
+      saveDisplaySettings();
       applySettingsToUI();
     }
 
-    function escapeHtml(str) {
-      return (str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    function setView(viewName) {
+      displaySettings.view = viewName;
+      saveDisplaySettings();
+      applySettingsToUI();
     }
 
-    function parseIsoDate(iso) {
-      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
-      const [y, m, d] = iso.split("-").map(Number);
-      return { y, m, d, utc: Date.UTC(y, m - 1, d) };
+    function toggleHolidays() {
+      displaySettings.showHolidays = !displaySettings.showHolidays;
+      saveDisplaySettings();
+      applySettingsToUI();
+      renderTripsAndStats();
     }
 
-    function formatDateRange(startIso, endIso) {
-      const s = parseIsoDate(startIso);
-      const e = parseIsoDate(endIso);
-      if (!s && !e) return "";
-      if (s && (!e || startIso === endIso)) {
-        return `${SHORT_MONTHS[s.m - 1]} ${s.d}`;
+    function updateEditorIdentity() {
+      editorName = document.getElementById("editorSelect").value;
+      localStorage.setItem(EDITOR_KEY, editorName);
+    }
+
+    /* ================= FILTERING & CONFLICT DETECTION ================= */
+    function matchesFilters(trip) {
+      if (statusFilter === "confirmed" && trip.tentative) return false;
+      if (statusFilter === "tentative" && !trip.tentative) return false;
+
+      const peopleLower = (trip.people || "").toLowerCase();
+      if (personFilter === "together") {
+        if (!(peopleLower.includes("zak") && peopleLower.includes("deja"))) return false;
+      } else if (personFilter === "zak") {
+        if (!peopleLower.includes("zak")) return false;
+      } else if (personFilter === "deja") {
+        if (!peopleLower.includes("deja")) return false;
       }
-      if (!s && e) {
-        return `Until ${SHORT_MONTHS[e.m - 1]} ${e.d}`;
+
+      if (searchQuery) {
+        const hay = `${trip.dest || ""} ${trip.people || ""} ${trip.tripNotes || ""}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
       }
-      if (s.m === e.m) {
-        return `${SHORT_MONTHS[s.m - 1]} ${s.d} – ${e.d}`;
+      return true;
+    }
+
+    function findMonthConflicts(trips) {
+      const conflicts = new Set();
+      const ranges = trips.map((t, i) => {
+        const s = parseIsoDate(t.startDate);
+        if (!s) return null;
+        const e = parseIsoDate(t.endDate) || s;
+        return { i, start: s.utc, end: Math.max(s.utc, e.utc) };
+      }).filter(Boolean);
+
+      for (let a = 0; a < ranges.length; a++) {
+        for (let b = a + 1; b < ranges.length; b++) {
+          if (ranges[a].start <= ranges[b].end && ranges[b].start <= ranges[a].end) {
+            conflicts.add(ranges[a].i);
+            conflicts.add(ranges[b].i);
+          }
+        }
       }
-      return `${SHORT_MONTHS[s.m - 1]} ${s.d} – ${SHORT_MONTHS[e.m - 1]} ${e.d}`;
+      return conflicts;
     }
 
     function sortTrips(list) {
@@ -1249,37 +2255,279 @@
       return appState.months[Number(monthKey)];
     }
 
-    function renderTripsAndCounts() {
+    /* ================= RENDERING ================= */
+    function renderTripsAndStats() {
       const yearGrid = document.getElementById("yearGrid");
+      const timelineView = document.getElementById("timelineView");
       const tbdSection = document.getElementById("tbdSection");
       yearGrid.innerHTML = "";
+      timelineView.innerHTML = "";
       tbdSection.innerHTML = "";
 
       let totalCount = 0;
       let confirmedCount = 0;
       let tentativeCount = 0;
+      let totalNights = 0;
+      let datedTripsCount = 0;
+      const openMonths = [];
 
-      const countTrips = (list) => {
+      const tallyList = (list) => {
         list.forEach(t => {
           totalCount++;
           if (t.tentative) tentativeCount++;
           else confirmedCount++;
+          if (t.startDate) {
+            datedTripsCount++;
+            totalNights += calcNights(t.startDate, t.endDate);
+          }
         });
       };
 
       MONTHS.forEach((monthName, idx) => {
         const trips = appState.months[idx] || [];
-        countTrips(trips);
+        tallyList(trips);
+        if (trips.length === 0) openMonths.push(SHORT_MONTHS[idx]);
         yearGrid.appendChild(buildMonthCard(monthName, idx, trips, false));
       });
 
       const tbdTrips = appState.tbd || [];
-      countTrips(tbdTrips);
-      tbdSection.appendChild(buildMonthCard("Unscheduled / Month TBD", "tbd", tbdTrips, true));
+      tallyList(tbdTrips);
+      tbdSection.appendChild(buildMonthCard("Unscheduled / Ideas (Month TBD)", "tbd", tbdTrips, true));
 
+      // Render Timeline View
+      QUARTERS.forEach(q => {
+        const block = document.createElement("div");
+        block.className = "quarter-block";
+
+        const qTripCount = q.months.reduce((sum, mIdx) => sum + (appState.months[mIdx] || []).length, 0);
+        block.innerHTML = `
+          <div class="quarter-header">
+            <h3>${q.label}</h3>
+            <span>${qTripCount} ${qTripCount === 1 ? "trip" : "trips"}</span>
+          </div>
+        `;
+
+        q.months.forEach(mIdx => {
+          const trips = appState.months[mIdx] || [];
+          const conflicts = findMonthConflicts(trips);
+          const row = document.createElement("div");
+          row.className = `timeline-row m-${mIdx}`;
+
+          const left = document.createElement("div");
+          left.className = "timeline-month-col";
+          left.innerHTML = `
+            <div>
+              <strong>${MONTHS[mIdx]}</strong>
+              ${displaySettings.showHolidays && HOLIDAYS_2027[mIdx]
+                ? `<div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
+                    ${HOLIDAYS_2027[mIdx].map(h => `<span style="font-size:0.68rem; color:var(--ink-soft);">🗓 ${h.day}: ${h.name}</span>`).join("")}
+                   </div>`
+                : ""}
+            </div>
+            <button type="button" class="add-btn" style="align-self:flex-start;" onclick="openModal('new', '${mIdx}')">+ Add</button>
+          `;
+
+          const right = document.createElement("div");
+          right.className = "timeline-trips-col";
+
+          let renderedAny = false;
+          trips.forEach((trip, index) => {
+            if (!matchesFilters(trip)) return;
+            renderedAny = true;
+            const dateText = formatDateRange(trip.startDate, trip.endDate);
+            const nights = calcNights(trip.startDate, trip.endDate);
+            const catIcon = trip.category && CATEGORY_ICONS[trip.category] ? CATEGORY_ICONS[trip.category] : "";
+            const isConflict = conflicts.has(index);
+
+            const item = document.createElement("div");
+            item.className = "timeline-trip-card" + (isConflict ? " has-conflict" : "");
+            item.dataset.tentative = trip.tentative ? "true" : "false";
+            item.onclick = () => openModal("edit", mIdx, index);
+            item.innerHTML = `
+              <div class="timeline-trip-main">
+                <span class="bullet-dot" style="display:inline-block;"></span>
+                <div>
+                  <div class="trip-dest">${catIcon ? `<span class="cat-emoji">${catIcon}</span>` : ""}${escapeHtml(trip.dest || "Untitled")}</div>
+                  ${trip.people ? `<div class="trip-people">${escapeHtml(trip.people)}</div>` : ""}
+                  ${trip.tripNotes ? `<div class="trip-note-preview">${escapeHtml(trip.tripNotes)}</div>` : ""}
+                </div>
+              </div>
+              <div class="trip-meta" style="margin-top:0;">
+                ${isConflict ? `<span class="conflict-badge" title="Overlaps with another trip">⚠️ Overlap</span>` : ""}
+                <span class="date-pill ${dateText ? "" : "empty"}" onclick="openDateFocus(event, '${mIdx}', ${index})">
+                  ${dateText ? `📅 ${escapeHtml(dateText)}${nights ? ` <span class="nights-tag">(${nights}n)</span>` : ""}` : "+ Add dates"}
+                </span>
+                ${renderReadinessHtml(trip)}
+                <button type="button" class="status-pill" onclick="quickToggleStatus(event, '${mIdx}', ${index})">
+                  ${trip.tentative ? "? Tentative" : "✓ Confirmed"}
+                </button>
+              </div>
+            `;
+            right.appendChild(item);
+          });
+
+          if (!renderedAny) {
+            right.innerHTML = `<div class="timeline-empty">${trips.length === 0 ? "Open month — no trips planned yet" : "No trips match current filters"}</div>`;
+          }
+
+          row.appendChild(left);
+          row.appendChild(right);
+          block.appendChild(row);
+        });
+
+        timelineView.appendChild(block);
+      });
+
+      // Update Filter Counts & Snapshot Stats
       document.getElementById("cntAll").textContent = totalCount;
       document.getElementById("cntConfirmed").textContent = confirmedCount;
       document.getElementById("cntTentative").textContent = tentativeCount;
+
+      document.getElementById("statTotal").textContent = totalCount;
+      document.getElementById("statBreakdown").textContent = `${confirmedCount} confirmed · ${tentativeCount} tentative`;
+      const pct = totalCount ? Math.round((confirmedCount / totalCount) * 100) : 0;
+      document.getElementById("statProgress").style.width = `${pct}%`;
+
+      document.getElementById("statNights").textContent = totalNights;
+      document.getElementById("statDatedCount").textContent = `nights · ${datedTripsCount} dated ${datedTripsCount === 1 ? "trip" : "trips"}`;
+
+      document.getElementById("statOpenCount").textContent = openMonths.length;
+      document.getElementById("statOpenNames").textContent = openMonths.length
+        ? openMonths.join(", ")
+        : "Every month has a plan!";
+
+      updateLastUpdatedUI();
+    }
+
+    function renderReadinessHtml(trip) {
+      const icons = [];
+      if (trip.bookedFlights) icons.push(`<span class="ready-icon" title="Flights booked">✈️</span>`);
+      if (trip.bookedLodging) icons.push(`<span class="ready-icon" title="Lodging booked">🏨</span>`);
+      if (trip.bookedCar) icons.push(`<span class="ready-icon" title="Transit / Car booked">🚗</span>`);
+      if (!icons.length) return "";
+      return `<span class="readiness-badges">${icons.join("")}</span>`;
+    }
+
+    function buildMonthCard(title, monthKey, trips, isTbd) {
+      const card = document.createElement("div");
+      card.className = isTbd ? "card tbd-card" : `card m-${monthKey}`;
+      card.dataset.dropMonth = String(monthKey);
+
+      // Drag-and-Drop target handlers
+      card.addEventListener("dragover", e => {
+        e.preventDefault();
+        card.classList.add("drag-over");
+      });
+      card.addEventListener("dragleave", e => {
+        if (!card.contains(e.relatedTarget)) card.classList.remove("drag-over");
+      });
+      card.addEventListener("drop", e => {
+        e.preventDefault();
+        card.classList.remove("drag-over");
+        handleDropOnMonth(String(monthKey));
+      });
+
+      const hasNote = !isTbd && appState.notes && (appState.notes[monthKey] || "").trim().length > 0;
+      const quarterNum = !isTbd ? `Q${Math.floor(monthKey / 3) + 1}` : "";
+      const conflicts = isTbd ? new Set() : findMonthConflicts(trips);
+
+      const header = document.createElement("div");
+      header.className = "card-header";
+      header.innerHTML = `
+        <div class="month-title-wrap">
+          ${!isTbd ? `<span class="quarter-tag">${quarterNum}</span>` : ""}
+          <span class="month-name">${title}</span>
+          ${trips.length ? `<span class="month-count">${trips.length}</span>` : ""}
+        </div>
+        <div class="card-header-actions">
+          ${hasNote ? `<button type="button" class="note-jump-btn" onclick="jumpToNote(${monthKey})" title="Jump to ${title} Notes">📝</button>` : ""}
+          <button type="button" class="add-btn" onclick="openModal('new', '${monthKey}')">+ Add</button>
+        </div>
+      `;
+      card.appendChild(header);
+
+      // Optional 2027 Holiday Strip
+      if (!isTbd && displaySettings.showHolidays && HOLIDAYS_2027[monthKey]) {
+        const hStrip = document.createElement("div");
+        hStrip.className = "holiday-strip";
+        hStrip.innerHTML = HOLIDAYS_2027[monthKey]
+          .map(h => `<span class="holiday-pill"><strong>${h.day}</strong> ${h.name}</span>`)
+          .join("");
+        card.appendChild(hStrip);
+      }
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const visibleEntries = trips
+        .map((trip, index) => ({ trip, index }))
+        .filter(({ trip }) => matchesFilters(trip));
+
+      if (visibleEntries.length > 0) {
+        const ul = document.createElement("ul");
+        ul.className = "trip-list";
+
+        visibleEntries.forEach(({ trip, index }) => {
+          const dateText = formatDateRange(trip.startDate, trip.endDate);
+          const nights = calcNights(trip.startDate, trip.endDate);
+          const catIcon = trip.category && CATEGORY_ICONS[trip.category] ? CATEGORY_ICONS[trip.category] : "";
+          const isConflict = conflicts.has(index);
+
+          const li = document.createElement("li");
+          li.className = "trip-item" + (isConflict ? " has-conflict" : "");
+          li.dataset.tentative = trip.tentative ? "true" : "false";
+          li.draggable = true;
+          li.onclick = () => openModal("edit", monthKey, index);
+
+          li.addEventListener("dragstart", e => {
+            dragPayload = { fromMonth: String(monthKey), index };
+            li.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+          });
+          li.addEventListener("dragend", () => {
+            li.classList.remove("dragging");
+            document.querySelectorAll(".card.drag-over").forEach(c => c.classList.remove("drag-over"));
+            dragPayload = null;
+          });
+
+          li.innerHTML = `
+            <div class="trip-marker" aria-hidden="true">
+              <span class="bullet-dot"></span>
+            </div>
+            <div class="trip-content">
+              <div class="trip-top-line">
+                <div class="trip-dest">${catIcon ? `<span class="cat-emoji">${catIcon}</span>` : ""}${escapeHtml(trip.dest || "Untitled Trip")}</div>
+                ${isConflict ? `<span class="conflict-badge" title="Overlaps with another trip in ${title}">⚠️</span>` : ""}
+              </div>
+              ${trip.people ? `<div class="trip-people">${escapeHtml(trip.people)}</div>` : ""}
+              ${trip.tripNotes ? `<div class="trip-note-preview">${escapeHtml(trip.tripNotes)}</div>` : ""}
+              <div class="trip-meta">
+                <span class="date-pill ${dateText ? "" : "empty"}" onclick="openDateFocus(event, '${monthKey}', ${index})" title="Set start & end dates">
+                  ${dateText ? `📅 ${escapeHtml(dateText)}${nights ? ` <span class="nights-tag">(${nights}n)</span>` : ""}` : "+ Dates"}
+                </span>
+                <button type="button" class="status-pill" onclick="quickToggleStatus(event, '${monthKey}', ${index})" title="Click to toggle Confirmed / Tentative">
+                  ${trip.tentative ? "? Tentative" : "✓ Confirmed"}
+                </button>
+                ${renderReadinessHtml(trip)}
+              </div>
+            </div>
+          `;
+          ul.appendChild(li);
+        });
+
+        body.appendChild(ul);
+      } else {
+        const hint = document.createElement("div");
+        hint.className = "empty-hint";
+        hint.textContent = trips.length === 0
+          ? (isTbd ? "+ Add a trip idea or drop a trip here" : "+ Add a trip or drop here")
+          : "No matching trips";
+        hint.onclick = () => openModal("new", monthKey);
+        body.appendChild(hint);
+      }
+
+      card.appendChild(body);
+      return card;
     }
 
     function renderNotes() {
@@ -1288,6 +2536,7 @@
         MONTHS.forEach((monthName, idx) => {
           const noteCard = document.createElement("div");
           noteCard.className = `note-card m-${idx}`;
+          noteCard.id = `noteCard-${idx}`;
           noteCard.innerHTML = `
             <div class="note-header">${monthName} Notes</div>
             <div class="note-area" contenteditable="true" data-note-month="${idx}"></div>
@@ -1296,115 +2545,110 @@
         });
       }
 
-      // Update each note box without disrupting whichever one the user is actively typing in
       MONTHS.forEach((_, idx) => {
         const el = notesGrid.querySelector(`[data-note-month="${idx}"]`);
         if (!el || document.activeElement === el) return;
         const nextText = (appState.notes && appState.notes[idx]) || "";
-        if (el.innerText !== nextText) {
-          el.innerText = nextText;
-        }
+        if (el.innerText !== nextText) el.innerText = nextText;
       });
     }
 
     function renderAll() {
-      renderTripsAndCounts();
+      renderTripsAndStats();
       renderNotes();
       applySettingsToUI();
     }
 
-    function buildMonthCard(title, monthKey, trips, isTbd) {
-      const card = document.createElement("div");
-      card.className = isTbd ? "card tbd-card" : `card m-${monthKey}`;
-
-      const visibleTrips = trips.filter(t => {
-        if (statusFilter === "confirmed") return !t.tentative;
-        if (statusFilter === "tentative") return !!t.tentative;
-        return true;
+    /* ================= CLOUD SYNC & ACTIVITY LOG ================= */
+    async function commitChange(actionLabel, allowUndo = false, prevSnapshot = null) {
+      const now = Date.now();
+      appState.updatedAt = now;
+      appState.lastUpdatedBy = editorName;
+      appState.lastAction = actionLabel;
+      if (!Array.isArray(appState.activityLog)) appState.activityLog = [];
+      appState.activityLog.unshift({
+        by: editorName,
+        action: actionLabel,
+        at: now
       });
+      appState.activityLog = appState.activityLog.slice(0, 15);
 
-      const header = document.createElement("div");
-      header.className = "card-header";
-      header.innerHTML = `
-        <div class="month-title">
-          <span>${title}</span>
-          ${trips.length ? `<span class="month-count">${trips.length}</span>` : ""}
-        </div>
-        <button type="button" class="add-btn" onclick="openModal('new', '${monthKey}')">+ Add</button>
-      `;
+      localStorage.setItem(CACHE_KEY, JSON.stringify(appState));
+      updateLastUpdatedUI();
 
-      const body = document.createElement("div");
-      body.className = "card-body";
-
-      if (visibleTrips.length > 0) {
-        const ul = document.createElement("ul");
-        ul.className = "trip-list";
-        trips.forEach((trip, index) => {
-          const matchesFilter =
-            statusFilter === "all" ||
-            (statusFilter === "confirmed" && !trip.tentative) ||
-            (statusFilter === "tentative" && !!trip.tentative);
-          if (!matchesFilter) return;
-
-          const dateText = formatDateRange(trip.startDate, trip.endDate);
-          const li = document.createElement("li");
-          li.className = "trip-item";
-          li.dataset.tentative = trip.tentative ? "true" : "false";
-          li.onclick = () => openModal("edit", monthKey, index);
-
-          li.innerHTML = `
-            <span class="bullet-dot" aria-hidden="true"></span>
-            <div class="trip-content">
-              <div class="trip-dest">${escapeHtml(trip.dest || "Untitled Trip")}</div>
-              ${trip.people ? `<div class="trip-people">${escapeHtml(trip.people)}</div>` : ""}
-              <div class="trip-meta">
-                <span class="date-pill ${dateText ? "" : "empty"}" onclick="openDateFocus(event, '${monthKey}', ${index})" title="Click to set start & end dates">
-                  ${dateText ? `📅 ${escapeHtml(dateText)}` : "+ Add dates"}
-                </span>
-                <button type="button" class="status-pill" onclick="quickToggleStatus(event, '${monthKey}', ${index})" title="Click to switch between Confirmed and Tentative">
-                  ${trip.tentative ? "? Tentative" : "✓ Confirmed"}
-                </button>
-              </div>
-            </div>
-          `;
-          ul.appendChild(li);
-        });
-        body.appendChild(ul);
-      } else {
-        const hint = document.createElement("div");
-        hint.className = "empty-hint";
-        hint.textContent = trips.length === 0
-          ? (isTbd ? "+ Add an unscheduled trip" : "+ Add a trip")
-          : `No ${statusFilter} trips`;
-        hint.onclick = () => openModal("new", monthKey);
-        body.appendChild(hint);
+      if (allowUndo && prevSnapshot) {
+        showToast(actionLabel, prevSnapshot);
       }
 
-      card.appendChild(header);
-      card.appendChild(body);
-      return card;
-    }
-
-    async function pushStateToCloud() {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(appState));
       setSyncBadge("saving", "Saving...");
       try {
         await setDoc(plannerDocRef, toFirestorePayload(appState));
-        const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        setSyncBadge("live", "Live synced · " + t);
+        setSyncBadge("live", `Live · ${formatRelativeTime(now)}`);
       } catch (err) {
         console.error("Firestore save error:", err);
         setSyncBadge("error", err.code === "permission-denied" ? "Check Firestore Rules" : "Offline (saved locally)");
       }
     }
 
+    function showToast(msg, snapshot) {
+      undoSnapshot = snapshot;
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastUndoBtn").style.display = snapshot ? "inline-block" : "none";
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+        undoSnapshot = null;
+      }, 6000);
+    }
+
+    function triggerUndo() {
+      if (!undoSnapshot) return;
+      appState = undoSnapshot;
+      undoSnapshot = null;
+      document.getElementById("toast").classList.remove("show");
+      renderAll();
+      commitChange("Undid last change", false);
+    }
+
+    /* ================= DRAG & DROP ================= */
+    function handleDropOnMonth(targetMonth) {
+      if (!dragPayload) return;
+      const { fromMonth, index } = dragPayload;
+      dragPayload = null;
+      if (fromMonth === targetMonth) return;
+
+      const prev = cloneState(appState);
+      const sourceList = getTripList(fromMonth);
+      const [moved] = sourceList.splice(index, 1);
+      if (!moved) return;
+
+      // Clear exact dates if dragged to a different month so date/month stay consistent
+      if (moved.startDate) {
+        moved.startDate = "";
+        moved.endDate = "";
+      }
+
+      const destList = getTripList(targetMonth);
+      destList.push(moved);
+      sortTrips(destList);
+
+      const destLabel = targetMonth === "tbd" ? "TBD" : MONTHS[Number(targetMonth)];
+      renderTripsAndStats();
+      commitChange(`Moved "${moved.dest}" to ${destLabel}`, true, prev);
+    }
+
+    /* ================= QUICK ACTIONS ================= */
     function quickToggleStatus(e, monthKey, index) {
       e.stopPropagation();
       const list = getTripList(monthKey);
       if (!list[index]) return;
+      const prev = cloneState(appState);
       list[index].tentative = !list[index].tentative;
-      renderTripsAndCounts();
-      pushStateToCloud();
+      const label = list[index].tentative ? "Tentative" : "Confirmed";
+      renderTripsAndStats();
+      commitChange(`Marked "${list[index].dest}" ${label}`, true, prev);
     }
 
     function openDateFocus(e, monthKey, index) {
@@ -1412,7 +2656,17 @@
       openModal("edit", monthKey, index, true);
     }
 
-    /* Modal Logic */
+    function jumpToNote(monthIdx) {
+      const card = document.getElementById(`noteCard-${monthIdx}`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        const area = card.querySelector(".note-area");
+        if (area) area.focus();
+      }, 350);
+    }
+
+    /* ================= TRIP MODAL ================= */
     function openModal(mode, monthKey, index = -1, focusDate = false) {
       modalContext = { mode, monthKey: String(monthKey), index, tentative: mode === "new" };
 
@@ -1420,8 +2674,13 @@
       const destEl = document.getElementById("fDest");
       const peopleEl = document.getElementById("fPeople");
       const monthEl = document.getElementById("fMonth");
+      const catEl = document.getElementById("fCategory");
       const startEl = document.getElementById("fStart");
       const endEl = document.getElementById("fEnd");
+      const notesEl = document.getElementById("fNotes");
+      const fFlights = document.getElementById("fFlights");
+      const fLodging = document.getElementById("fLodging");
+      const fCar = document.getElementById("fCar");
       const deleteBtn = document.getElementById("deleteTripBtn");
 
       if (mode === "edit") {
@@ -1430,8 +2689,13 @@
         destEl.value = trip.dest || "";
         peopleEl.value = trip.people || "";
         monthEl.value = String(monthKey);
+        catEl.value = trip.category || "";
         startEl.value = trip.startDate || "";
         endEl.value = trip.endDate || "";
+        notesEl.value = trip.tripNotes || "";
+        fFlights.checked = !!trip.bookedFlights;
+        fLodging.checked = !!trip.bookedLodging;
+        fCar.checked = !!trip.bookedCar;
         modalContext.tentative = !!trip.tentative;
         deleteBtn.style.visibility = "visible";
       } else {
@@ -1439,14 +2703,20 @@
         destEl.value = "";
         peopleEl.value = "";
         monthEl.value = String(monthKey);
+        catEl.value = "";
         startEl.value = "";
         endEl.value = "";
+        notesEl.value = "";
+        fFlights.checked = false;
+        fLodging.checked = false;
+        fCar.checked = false;
         modalContext.tentative = true;
         deleteBtn.style.visibility = "hidden";
       }
 
       syncDateBounds();
       setModalStatus(modalContext.tentative);
+      syncCheckPills();
       document.getElementById("tripModalBackdrop").classList.add("open");
       setTimeout(() => (focusDate ? startEl.focus() : destEl.focus()), 30);
     }
@@ -1455,8 +2725,32 @@
       document.getElementById("tripModalBackdrop").classList.remove("open");
     }
 
-    function handleBackdropClick(e) {
-      if (e.target.id === "tripModalBackdrop") closeModal();
+    function openActivityModal() {
+      updateLastUpdatedUI();
+      const list = document.getElementById("activityList");
+      const log = (appState && appState.activityLog) || [];
+      if (!log.length) {
+        list.innerHTML = `<li class="activity-item"><div class="activity-msg">No changes recorded yet</div><div class="activity-time">Edits will appear here automatically</div></li>`;
+      } else {
+        list.innerHTML = log.map(entry => `
+          <li class="activity-item">
+            <div class="activity-msg">${escapeHtml(entry.action || "Updated planner")}</div>
+            <div class="activity-time">${escapeHtml(entry.by || "Someone")} · ${formatAbsoluteTime(entry.at)} (${formatRelativeTime(entry.at)})</div>
+          </li>
+        `).join("");
+      }
+      document.getElementById("activityModalBackdrop").classList.add("open");
+    }
+
+    function closeActivityModal() {
+      document.getElementById("activityModalBackdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(e, backdropId) {
+      if (e.target.id === backdropId) {
+        if (backdropId === "tripModalBackdrop") closeModal();
+        if (backdropId === "activityModalBackdrop") closeActivityModal();
+      }
     }
 
     function setQuickPeople(val) {
@@ -1467,6 +2761,12 @@
       modalContext.tentative = isTentative;
       document.getElementById("segConfirmed").className = "seg-btn" + (!isTentative ? " active-confirmed" : "");
       document.getElementById("segTentative").className = "seg-btn" + (isTentative ? " active-tentative" : "");
+    }
+
+    function syncCheckPills() {
+      document.getElementById("pillFlights").classList.toggle("checked", document.getElementById("fFlights").checked);
+      document.getElementById("pillLodging").classList.toggle("checked", document.getElementById("fLodging").checked);
+      document.getElementById("pillCar").classList.toggle("checked", document.getElementById("fCar").checked);
     }
 
     function syncDateBounds() {
@@ -1484,19 +2784,25 @@
     }
 
     function updateDurationPreview() {
-      const s = parseIsoDate(document.getElementById("fStart").value);
-      const e = parseIsoDate(document.getElementById("fEnd").value);
+      const startVal = document.getElementById("fStart").value;
+      const endVal = document.getElementById("fEnd").value;
+      const s = parseIsoDate(startVal);
+      const e = parseIsoDate(endVal);
       const preview = document.getElementById("datePreview");
+      const icsBtn = document.getElementById("icsExportBtn");
+
+      icsBtn.style.display = s ? "inline-block" : "none";
+
       if (!s && !e) {
         preview.textContent = "Leave blank if dates are TBD";
         return;
       }
-      const range = formatDateRange(document.getElementById("fStart").value, document.getElementById("fEnd").value);
+      const range = formatDateRange(startVal, endVal);
       if (s && e && e.utc > s.utc) {
         const nights = Math.round((e.utc - s.utc) / 86400000);
-        preview.textContent = `${range} (${nights} ${nights === 1 ? "night" : "nights"})`;
+        preview.textContent = `${range} · ${nights} ${nights === 1 ? "night" : "nights"} (${nights + 1} days)`;
       } else {
-        preview.textContent = range;
+        preview.textContent = `${range} · Single day`;
       }
     }
 
@@ -1506,59 +2812,128 @@
       syncDateBounds();
     }
 
+    function exportTripICS() {
+      const dest = document.getElementById("fDest").value.trim() || "2027 Trip";
+      const people = document.getElementById("fPeople").value.trim();
+      const startVal = document.getElementById("fStart").value;
+      const endVal = document.getElementById("fEnd").value || startVal;
+      const notes = document.getElementById("fNotes").value.trim();
+      if (!startVal) return;
+
+      const dtStart = startVal.replace(/-/g, "");
+      const endParsed = parseIsoDate(endVal);
+      const nextDay = new Date(endParsed.utc + 86400000);
+      const dtEnd = `${nextDay.getUTCFullYear()}${String(nextDay.getUTCMonth() + 1).padStart(2, "0")}${String(nextDay.getUTCDate()).padStart(2, "0")}`;
+
+      const desc = [people ? `Travelers: ${people}` : "", notes].filter(Boolean).join("\\n");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//2027 Planner//EN",
+        "BEGIN:VEVENT",
+        `DTSTART;VALUE=DATE:${dtStart}`,
+        `DTEND;VALUE=DATE:${dtEnd}`,
+        `SUMMARY:${dest}`,
+        desc ? `DESCRIPTION:${desc}` : "",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].filter(Boolean).join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${dest.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-2027.ics`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
     function saveModalTrip(e) {
       e.preventDefault();
       const dest = document.getElementById("fDest").value.trim();
       if (!dest) return;
 
+      const prev = cloneState(appState);
       const tripData = {
         dest,
         people: document.getElementById("fPeople").value.trim(),
+        category: document.getElementById("fCategory").value,
         startDate: document.getElementById("fStart").value,
         endDate: document.getElementById("fEnd").value,
-        tentative: modalContext.tentative
+        tentative: modalContext.tentative,
+        bookedFlights: document.getElementById("fFlights").checked,
+        bookedLodging: document.getElementById("fLodging").checked,
+        bookedCar: document.getElementById("fCar").checked,
+        tripNotes: document.getElementById("fNotes").value.trim()
       };
 
       const targetMonth = document.getElementById("fMonth").value;
+      const monthName = targetMonth === "tbd" ? "TBD" : SHORT_MONTHS[Number(targetMonth)];
+      let actionLabel = "";
 
       if (modalContext.mode === "edit") {
         const oldList = getTripList(modalContext.monthKey);
         if (modalContext.monthKey === targetMonth) {
           oldList[modalContext.index] = tripData;
           sortTrips(oldList);
+          actionLabel = `Updated "${dest}" (${monthName})`;
         } else {
           oldList.splice(modalContext.index, 1);
           const newList = getTripList(targetMonth);
           newList.push(tripData);
           sortTrips(newList);
+          actionLabel = `Moved "${dest}" to ${monthName}`;
         }
       } else {
         const newList = getTripList(targetMonth);
         newList.push(tripData);
         sortTrips(newList);
+        actionLabel = `Added "${dest}" (${monthName})`;
       }
 
-      renderTripsAndCounts();
+      renderTripsAndStats();
       closeModal();
-      pushStateToCloud();
+      commitChange(actionLabel, true, prev);
     }
 
     function deleteModalTrip() {
       if (modalContext.mode !== "edit") return;
+      const prev = cloneState(appState);
       const list = getTripList(modalContext.monthKey);
-      list.splice(modalContext.index, 1);
-      renderTripsAndCounts();
+      const [removed] = list.splice(modalContext.index, 1);
+      renderTripsAndStats();
       closeModal();
-      pushStateToCloud();
+      commitChange(`Deleted "${removed ? removed.dest : "trip"}"`, true, prev);
     }
 
-    /* Filters & Display Controls */
+    /* ================= FILTERS & SEARCH ================= */
     function setStatusFilter(val) {
       statusFilter = val;
       document.querySelectorAll("[data-filter-status]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.filterStatus === val);
       });
-      renderTripsAndCounts();
+      renderTripsAndStats();
+    }
+
+    function setPersonFilter(val) {
+      personFilter = val;
+      document.querySelectorAll("[data-filter-person]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filterPerson === val);
+      });
+      renderTripsAndStats();
+    }
+
+    function handleSearch() {
+      const inp = document.getElementById("searchInput");
+      searchQuery = inp.value.trim().toLowerCase();
+      document.getElementById("searchClearBtn").classList.toggle("visible", searchQuery.length > 0);
+      renderTripsAndStats();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      handleSearch();
+      inp.focus();
     }
 
     function toggleDisplayDrawer() {
@@ -1568,43 +2943,50 @@
       btn.classList.toggle("active-toggle", open);
     }
 
+    /* ================= BACKUP & RESET ================= */
     function downloadHTML() {
-      document.getElementById("embeddedState").textContent = "\n" + JSON.stringify(appState, null, 2) + "\n";
-      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#embeddedState").textContent = "\n" + JSON.stringify(appState, null, 2) + "\n";
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "2027-planner-firebase.html";
+      a.download = `2027-planner-${APP_VERSION}.html`;
       a.click();
       URL.revokeObjectURL(a.href);
     }
 
     function resetPlanner() {
       if (!confirm("Reset the shared 2027 planner back to the default trips for everyone?")) return;
+      const prev = cloneState(appState);
       appState = getEmbeddedState();
       renderAll();
-      pushStateToCloud();
+      commitChange("Reset planner to defaults", true, prev);
     }
 
-    // Expose handlers for inline HTML attributes
+    /* ================= EXPOSE GLOBAL HANDLERS ================= */
     Object.assign(window, {
-      openModal, closeModal, handleBackdropClick, setQuickPeople,
-      setModalStatus, syncDateBounds, updateDurationPreview, clearModalDates,
-      saveModalTrip, deleteModalTrip, quickToggleStatus, openDateFocus,
-      setStatusFilter, toggleDisplayDrawer, updateSettings, downloadHTML, resetPlanner
+      openModal, closeModal, openActivityModal, closeActivityModal, handleBackdropClick,
+      setQuickPeople, setModalStatus, syncCheckPills, syncDateBounds, updateDurationPreview,
+      clearModalDates, exportTripICS, saveModalTrip, deleteModalTrip,
+      quickToggleStatus, openDateFocus, jumpToNote, triggerUndo,
+      setStatusFilter, setPersonFilter, handleSearch, clearSearch,
+      setView, toggleHolidays, toggleDisplayDrawer, updateSettings,
+      updateEditorIdentity, downloadHTML, resetPlanner
     });
 
-    // Debounced auto-save for monthly notes
+    /* ================= GLOBAL LISTENERS ================= */
     document.addEventListener("input", e => {
       if (e.target.matches("[data-note-month]")) {
         const idx = Number(e.target.dataset.noteMonth);
         appState.notes[idx] = e.target.innerText;
         setSyncBadge("saving", "Typing...");
         clearTimeout(noteSaveTimer);
-        noteSaveTimer = setTimeout(() => pushStateToCloud(), 600);
+        noteSaveTimer = setTimeout(() => {
+          commitChange(`Updated ${SHORT_MONTHS[idx]} Notes`, false);
+        }, 700);
       }
     });
 
-    // Plain-text paste for notes
     document.addEventListener("paste", e => {
       if (e.target.isContentEditable) {
         e.preventDefault();
@@ -1613,12 +2995,29 @@
       }
     });
 
-    // Close modal on Escape
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        closeActivityModal();
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
     });
 
-    // Initial render from local cache or embedded defaults so page loads instantly
+    // Refresh relative "Updated Xm ago" timestamps every 30s
+    setInterval(() => {
+      if (appState && appState.updatedAt) {
+        updateLastUpdatedUI();
+        const badge = document.getElementById("syncBadge");
+        if (badge.classList.contains("live")) {
+          document.getElementById("syncStatusText").textContent = `Live · ${formatRelativeTime(appState.updatedAt)}`;
+        }
+      }
+    }, 30000);
+
+    /* ================= BOOTSTRAP & REAL-TIME SYNC ================= */
     try {
       const cached = localStorage.getItem(CACHE_KEY);
       appState = cached ? JSON.parse(cached) : getEmbeddedState();
@@ -1627,20 +3026,18 @@
     }
     renderAll();
 
-    // Subscribe to real-time Firestore updates
     onSnapshot(
       plannerDocRef,
       (snap) => {
         if (!snap.exists()) {
-          // First-ever visit: seed Firestore with your embedded 2027 trips
-          pushStateToCloud();
+          commitChange("Initialized 2027 planner", false);
           return;
         }
         appState = fromFirestorePayload(snap.data());
         localStorage.setItem(CACHE_KEY, JSON.stringify(appState));
         renderAll();
         if (!snap.metadata.hasPendingWrites) {
-          setSyncBadge("live", "Live synced");
+          setSyncBadge("live", appState.updatedAt ? `Live · ${formatRelativeTime(appState.updatedAt)}` : "Live synced");
         }
       },
       (err) => {
