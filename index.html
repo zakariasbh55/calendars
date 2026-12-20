@@ -75,7 +75,7 @@
 
     .brand {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
     }
 
@@ -87,12 +87,51 @@
     }
 
     .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
-      background: rgba(0, 0, 0, 0.04);
-      padding: 3px 9px;
+      background: rgba(0, 0, 0, 0.045);
+      padding: 4px 10px;
       border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    .save-badge.live {
+      background: #e8f4eb;
+      color: #2c5e3a;
+    }
+
+    .save-badge.live .status-dot {
+      background: #2f9e44;
+    }
+
+    .save-badge.saving {
+      background: #eef3fa;
+      color: #365785;
+    }
+
+    .save-badge.saving .status-dot {
+      background: #4c82c3;
+    }
+
+    .save-badge.error {
+      background: #fef2f2;
+      color: #b42318;
+    }
+
+    .save-badge.error .status-dot {
+      background: #dc2626;
     }
 
     .header-actions {
@@ -409,10 +448,6 @@
       border-color: var(--card-focus, var(--border-strong));
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
       transform: translateY(-1px);
-    }
-
-    .trip-item.filtered-out {
-      display: none;
     }
 
     .bullet-dot {
@@ -869,12 +904,15 @@
       <div class="header-row">
         <div class="brand">
           <h1>2027 Planner</h1>
-          <span class="save-badge" id="saveStatus">Saved</span>
+          <span class="save-badge" id="saveStatus">
+            <span class="status-dot"></span>
+            <span id="saveStatusText">Connecting...</span>
+          </span>
         </div>
         <div class="header-actions">
           <button type="button" class="btn primary" onclick="openModal('new', 0)">+ New Trip</button>
           <button type="button" class="btn" id="displayToggleBtn" onclick="toggleDisplayDrawer()">Display</button>
-          <button type="button" class="btn" onclick="downloadHTML()">Download HTML</button>
+          <button type="button" class="btn" onclick="downloadHTML()">Backup HTML</button>
           <button type="button" class="btn ghost" onclick="window.print()">Print</button>
           <button type="button" class="btn ghost" onclick="resetPlanner()">Reset</button>
         </div>
@@ -893,7 +931,7 @@
         </div>
       </div>
 
-      <!-- Collapsible Display Settings -->
+      <!-- Collapsible Display Settings (Per-Device) -->
       <div class="display-drawer" id="displayDrawer">
         <label class="control-item">
           <span>Text</span>
@@ -926,7 +964,7 @@
     <!-- 12 Rectangular Monthly Notes Boxes -->
     <div class="section-divider" id="notesSection">
       <h2>2027 Monthly Notes</h2>
-      <span>Flights, ideas, lodging, or reminders</span>
+      <span>Auto-syncs live as you type</span>
     </div>
     <div class="notes-grid" id="notesGrid"></div>
   </main>
@@ -1011,14 +1049,9 @@
     </div>
   </div>
 
-  <!-- Embedded Default / Saved State -->
+  <!-- Embedded Default / Fallback State -->
   <script id="embeddedState" type="application/json">
 {
-  "settings": {
-    "layout": "3x4",
-    "textSize": 15,
-    "boxSize": 1160
-  },
   "months": [
     [
       { "dest": "Weitchpec", "people": "Deja", "startDate": "", "endDate": "", "tentative": false }
@@ -1068,20 +1101,109 @@
 }
   </script>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDE18dnIAf-c2WCBDCRGaEXPf1d0BRAUk4",
+      authDomain: "planner-d3d74.firebaseapp.com",
+      projectId: "planner-d3d74",
+      storageBucket: "planner-d3d74.firebasestorage.app",
+      messagingSenderId: "203443177800",
+      appId: "1:203443177800:web:42da76a51284a83257cb7d",
+      measurementId: "G-XCPWBFCQDN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const plannerDocRef = doc(db, "planners", "2027");
+
     const MONTHS = [
       "January", "February", "March", "April", "May", "June",
       "July", "August", "September", "October", "November", "December"
     ];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const STORAGE_KEY = "planner_2027_ui_v9";
+    const CACHE_KEY = "planner_2027_cloud_cache_v1";
+    const SETTINGS_KEY = "planner_2027_display_settings_v1";
 
     let appState = null;
+    let displaySettings = loadDisplaySettings();
     let statusFilter = "all";
-    let modalContext = { mode: "new", monthKey: 0, index: -1, tentative: false };
+    let modalContext = { mode: "new", monthKey: "0", index: -1, tentative: false };
+    let noteSaveTimer = null;
+
+    function setSyncBadge(mode, text) {
+      const badge = document.getElementById("saveStatus");
+      const label = document.getElementById("saveStatusText");
+      badge.className = "save-badge" + (mode ? " " + mode : "");
+      label.textContent = text;
+    }
 
     function getEmbeddedState() {
       return JSON.parse(document.getElementById("embeddedState").textContent);
+    }
+
+    // Firestore does not allow nested arrays, so we store months as a map {"0": [...], ...}
+    function toFirestorePayload(state) {
+      const monthsMap = {};
+      for (let i = 0; i < 12; i++) {
+        monthsMap[String(i)] = (state.months && state.months[i]) ? state.months[i] : [];
+      }
+      return {
+        months: monthsMap,
+        tbd: state.tbd || [],
+        notes: state.notes || Array(12).fill(""),
+        updatedAt: Date.now()
+      };
+    }
+
+    function fromFirestorePayload(data) {
+      const monthsArr = [];
+      for (let i = 0; i < 12; i++) {
+        const list = data.months ? (data.months[String(i)] || data.months[i] || []) : [];
+        monthsArr.push(Array.isArray(list) ? list : []);
+      }
+      const notesArr = Array.isArray(data.notes) && data.notes.length === 12
+        ? data.notes
+        : Array(12).fill("");
+      return {
+        months: monthsArr,
+        tbd: Array.isArray(data.tbd) ? data.tbd : [],
+        notes: notesArr
+      };
+    }
+
+    function loadDisplaySettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { layout: "3x4", textSize: 15, boxSize: 1160 };
+    }
+
+    function applySettingsToUI() {
+      const s = displaySettings;
+      document.getElementById("optLayout").value = s.layout || "3x4";
+      document.getElementById("optTextSize").value = s.textSize || 15;
+      document.getElementById("optBoxSize").value = s.boxSize || 1160;
+
+      document.body.dataset.layout = s.layout || "3x4";
+      document.documentElement.style.setProperty("--input-size", (s.textSize || 15) + "px");
+      document.documentElement.style.setProperty("--grid-max-width", (s.boxSize || 1160) + "px");
+
+      document.getElementById("valTextSize").textContent = (s.textSize || 15) + "px";
+      document.getElementById("valBoxSize").textContent = Math.round(((s.boxSize || 1160) / 1160) * 100) + "%";
+    }
+
+    function updateSettings() {
+      displaySettings = {
+        layout: document.getElementById("optLayout").value,
+        textSize: parseInt(document.getElementById("optTextSize").value, 10) || 15,
+        boxSize: parseInt(document.getElementById("optBoxSize").value, 10) || 1160
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(displaySettings));
+      applySettingsToUI();
     }
 
     function escapeHtml(str) {
@@ -1127,13 +1249,11 @@
       return appState.months[Number(monthKey)];
     }
 
-    function renderAll() {
+    function renderTripsAndCounts() {
       const yearGrid = document.getElementById("yearGrid");
       const tbdSection = document.getElementById("tbdSection");
-      const notesGrid = document.getElementById("notesGrid");
       yearGrid.innerHTML = "";
       tbdSection.innerHTML = "";
-      notesGrid.innerHTML = "";
 
       let totalCount = 0;
       let confirmedCount = 0;
@@ -1151,14 +1271,6 @@
         const trips = appState.months[idx] || [];
         countTrips(trips);
         yearGrid.appendChild(buildMonthCard(monthName, idx, trips, false));
-
-        const noteCard = document.createElement("div");
-        noteCard.className = `note-card m-${idx}`;
-        noteCard.innerHTML = `
-          <div class="note-header">${monthName} Notes</div>
-          <div class="note-area" contenteditable="true" data-note-month="${idx}">${escapeHtml(appState.notes[idx] || "")}</div>
-        `;
-        notesGrid.appendChild(noteCard);
       });
 
       const tbdTrips = appState.tbd || [];
@@ -1168,7 +1280,36 @@
       document.getElementById("cntAll").textContent = totalCount;
       document.getElementById("cntConfirmed").textContent = confirmedCount;
       document.getElementById("cntTentative").textContent = tentativeCount;
+    }
 
+    function renderNotes() {
+      const notesGrid = document.getElementById("notesGrid");
+      if (!notesGrid.children.length) {
+        MONTHS.forEach((monthName, idx) => {
+          const noteCard = document.createElement("div");
+          noteCard.className = `note-card m-${idx}`;
+          noteCard.innerHTML = `
+            <div class="note-header">${monthName} Notes</div>
+            <div class="note-area" contenteditable="true" data-note-month="${idx}"></div>
+          `;
+          notesGrid.appendChild(noteCard);
+        });
+      }
+
+      // Update each note box without disrupting whichever one the user is actively typing in
+      MONTHS.forEach((_, idx) => {
+        const el = notesGrid.querySelector(`[data-note-month="${idx}"]`);
+        if (!el || document.activeElement === el) return;
+        const nextText = (appState.notes && appState.notes[idx]) || "";
+        if (el.innerText !== nextText) {
+          el.innerText = nextText;
+        }
+      });
+    }
+
+    function renderAll() {
+      renderTripsAndCounts();
+      renderNotes();
       applySettingsToUI();
     }
 
@@ -1244,13 +1385,26 @@
       return card;
     }
 
+    async function pushStateToCloud() {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(appState));
+      setSyncBadge("saving", "Saving...");
+      try {
+        await setDoc(plannerDocRef, toFirestorePayload(appState));
+        const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        setSyncBadge("live", "Live synced · " + t);
+      } catch (err) {
+        console.error("Firestore save error:", err);
+        setSyncBadge("error", err.code === "permission-denied" ? "Check Firestore Rules" : "Offline (saved locally)");
+      }
+    }
+
     function quickToggleStatus(e, monthKey, index) {
       e.stopPropagation();
       const list = getTripList(monthKey);
       if (!list[index]) return;
       list[index].tentative = !list[index].tentative;
-      saveState();
-      renderAll();
+      renderTripsAndCounts();
+      pushStateToCloud();
     }
 
     function openDateFocus(e, monthKey, index) {
@@ -1322,7 +1476,6 @@
       if (startEl.value && endEl.value && endEl.value < startEl.value) {
         endEl.value = startEl.value;
       }
-      // If user picks a start date in a different month, automatically sync the Month dropdown
       const parsed = parseIsoDate(startEl.value);
       if (parsed && parsed.y === 2027) {
         document.getElementById("fMonth").value = String(parsed.m - 1);
@@ -1385,18 +1538,18 @@
         sortTrips(newList);
       }
 
-      saveState();
-      renderAll();
+      renderTripsAndCounts();
       closeModal();
+      pushStateToCloud();
     }
 
     function deleteModalTrip() {
       if (modalContext.mode !== "edit") return;
       const list = getTripList(modalContext.monthKey);
       list.splice(modalContext.index, 1);
-      saveState();
-      renderAll();
+      renderTripsAndCounts();
       closeModal();
+      pushStateToCloud();
     }
 
     /* Filters & Display Controls */
@@ -1405,7 +1558,7 @@
       document.querySelectorAll("[data-filter-status]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.filterStatus === val);
       });
-      renderAll();
+      renderTripsAndCounts();
     }
 
     function toggleDisplayDrawer() {
@@ -1415,74 +1568,39 @@
       btn.classList.toggle("active-toggle", open);
     }
 
-    function applySettingsToUI() {
-      const s = appState.settings || { layout: "3x4", textSize: 15, boxSize: 1160 };
-      document.getElementById("optLayout").value = s.layout || "3x4";
-      document.getElementById("optTextSize").value = s.textSize || 15;
-      document.getElementById("optBoxSize").value = s.boxSize || 1160;
-
-      document.body.dataset.layout = s.layout || "3x4";
-      document.documentElement.style.setProperty("--input-size", (s.textSize || 15) + "px");
-      document.documentElement.style.setProperty("--grid-max-width", (s.boxSize || 1160) + "px");
-
-      document.getElementById("valTextSize").textContent = (s.textSize || 15) + "px";
-      document.getElementById("valBoxSize").textContent = Math.round(((s.boxSize || 1160) / 1160) * 100) + "%";
-    }
-
-    function updateSettings() {
-      appState.settings = {
-        layout: document.getElementById("optLayout").value,
-        textSize: parseInt(document.getElementById("optTextSize").value, 10) || 15,
-        boxSize: parseInt(document.getElementById("optBoxSize").value, 10) || 1160
-      };
-      applySettingsToUI();
-      saveState();
-    }
-
-    /* Persistence & Export */
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      document.getElementById("saveStatus").textContent =
-        "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          appState = JSON.parse(raw);
-          renderAll();
-          return;
-        } catch (e) {}
-      }
-      appState = getEmbeddedState();
-      renderAll();
-    }
-
     function downloadHTML() {
       document.getElementById("embeddedState").textContent = "\n" + JSON.stringify(appState, null, 2) + "\n";
       const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "2027-planner-latest.html";
+      a.download = "2027-planner-firebase.html";
       a.click();
       URL.revokeObjectURL(a.href);
     }
 
     function resetPlanner() {
-      if (!confirm("Reset to the saved defaults in this HTML file?")) return;
-      localStorage.removeItem(STORAGE_KEY);
+      if (!confirm("Reset the shared 2027 planner back to the default trips for everyone?")) return;
       appState = getEmbeddedState();
       renderAll();
-      document.getElementById("saveStatus").textContent = "Reset";
+      pushStateToCloud();
     }
 
-    // Save monthly notes as you type
+    // Expose handlers for inline HTML attributes
+    Object.assign(window, {
+      openModal, closeModal, handleBackdropClick, setQuickPeople,
+      setModalStatus, syncDateBounds, updateDurationPreview, clearModalDates,
+      saveModalTrip, deleteModalTrip, quickToggleStatus, openDateFocus,
+      setStatusFilter, toggleDisplayDrawer, updateSettings, downloadHTML, resetPlanner
+    });
+
+    // Debounced auto-save for monthly notes
     document.addEventListener("input", e => {
       if (e.target.matches("[data-note-month]")) {
         const idx = Number(e.target.dataset.noteMonth);
         appState.notes[idx] = e.target.innerText;
-        saveState();
+        setSyncBadge("saving", "Typing...");
+        clearTimeout(noteSaveTimer);
+        noteSaveTimer = setTimeout(() => pushStateToCloud(), 600);
       }
     });
 
@@ -1500,7 +1618,36 @@
       if (e.key === "Escape") closeModal();
     });
 
-    loadState();
+    // Initial render from local cache or embedded defaults so page loads instantly
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      appState = cached ? JSON.parse(cached) : getEmbeddedState();
+    } catch (e) {
+      appState = getEmbeddedState();
+    }
+    renderAll();
+
+    // Subscribe to real-time Firestore updates
+    onSnapshot(
+      plannerDocRef,
+      (snap) => {
+        if (!snap.exists()) {
+          // First-ever visit: seed Firestore with your embedded 2027 trips
+          pushStateToCloud();
+          return;
+        }
+        appState = fromFirestorePayload(snap.data());
+        localStorage.setItem(CACHE_KEY, JSON.stringify(appState));
+        renderAll();
+        if (!snap.metadata.hasPendingWrites) {
+          setSyncBadge("live", "Live synced");
+        }
+      },
+      (err) => {
+        console.error("Firestore sync error:", err);
+        setSyncBadge("error", err.code === "permission-denied" ? "Check Firestore Rules" : "Offline mode");
+      }
+    );
   </script>
 </body>
 </html>
