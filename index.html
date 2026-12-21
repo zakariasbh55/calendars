@@ -1972,7 +1972,7 @@
         <span>·</span>
         <span id="footerTheme">Glacial Graphite</span>
         <span>·</span>
-        <span id="footerBuild" style="font-family:var(--font-mono);">Build 2026.12.20.1</span>
+        <span id="footerBuild" style="font-family:var(--font-mono);">Build 2026.12.20.2</span>
         <span>·</span>
         <span id="footerUpdated">Last updated: —</span>
       </div>
@@ -2215,7 +2215,8 @@
   "updatedAt": null,
   "lastUpdatedBy": "",
   "lastAction": "",
-  "activityLog": []
+  "activityLog": [],
+  "revision": 0
 }
   </script>
 
@@ -2225,7 +2226,7 @@
 
     /* ================= VERSION & BUILD CONFIG ================= */
     const APP_VERSION = "v2.0";
-    const APP_BUILD = "2026.12.20.1";
+    const APP_BUILD = "2026.12.20.2";
 
     /* ================= FIREBASE CONFIG ================= */
     const firebaseConfig = {
@@ -2389,7 +2390,29 @@
       return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
     }
 
+    function getVersionLabel() {
+      const rev = (appState && Number.isFinite(appState.revision))
+        ? appState.revision
+        : ((appState && Array.isArray(appState.activityLog)) ? appState.activityLog.length : 0);
+      return `v2.${rev}`;
+    }
+
+    function updateVersionUI() {
+      const ver = getVersionLabel();
+      const rev = (appState && Number.isFinite(appState.revision)) ? appState.revision : 0;
+      const badge = document.getElementById("versionBadge");
+      if (badge) {
+        badge.textContent = ver;
+        badge.title = `${ver} · ${rev} ${rev === 1 ? "change" : "changes"} · Build ${APP_BUILD} (click for change log)`;
+      }
+      const fVer = document.getElementById("footerVersion");
+      if (fVer) fVer.textContent = `2027 Planner ${ver}`;
+      const iVer = document.getElementById("infoVersion");
+      if (iVer) iVer.textContent = `${ver} (${rev} ${rev === 1 ? "change" : "changes"})`;
+    }
+
     function updateLastUpdatedUI() {
+      updateVersionUI();
       const ts = appState && appState.updatedAt;
       const by = (appState && appState.lastUpdatedBy) || "";
       const action = (appState && appState.lastAction) || "";
@@ -2430,7 +2453,8 @@
         updatedAt: state.updatedAt || Date.now(),
         lastUpdatedBy: state.lastUpdatedBy || editorName,
         lastAction: state.lastAction || "Updated planner",
-        activityLog: (state.activityLog || []).slice(0, 15)
+        activityLog: (state.activityLog || []).slice(0, 15),
+        revision: Number.isFinite(state.revision) ? state.revision : (Array.isArray(state.activityLog) ? state.activityLog.length : 0)
       };
     }
 
@@ -2450,7 +2474,8 @@
         updatedAt: data.updatedAt || null,
         lastUpdatedBy: data.lastUpdatedBy || "",
         lastAction: data.lastAction || "",
-        activityLog: Array.isArray(data.activityLog) ? data.activityLog : []
+        activityLog: Array.isArray(data.activityLog) ? data.activityLog : [],
+        revision: Number.isFinite(data.revision) ? data.revision : (Array.isArray(data.activityLog) ? data.activityLog.length : 0)
       };
     }
 
@@ -2892,6 +2917,10 @@
     /* ================= CLOUD SYNC & ACTIVITY LOG ================= */
     async function commitChange(actionLabel, allowUndo = false, prevSnapshot = null) {
       const now = Date.now();
+      const currentRev = Number.isFinite(appState.revision)
+        ? appState.revision
+        : (Array.isArray(appState.activityLog) ? appState.activityLog.length : 0);
+      appState.revision = currentRev + 1;
       appState.updatedAt = now;
       appState.lastUpdatedBy = editorName;
       appState.lastAction = actionLabel;
@@ -3280,7 +3309,7 @@
       const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `2027-planner-glacial-${APP_VERSION}.html`;
+      a.download = `2027-planner-glacial-${getVersionLabel()}.html`;
       a.click();
       URL.revokeObjectURL(a.href);
     }
